@@ -35,5 +35,6 @@ use the editor.
 - Shared page sections live in `src/components/site/sections.tsx` and are reused across routes. Why: the home page and inner pages show the same blocks.
 - Uploaded/downloaded images are CDN pointers in `src/assets/vybora/*.asset.json`, read through the `asset()` helper in `src/lib/content.ts`. Why: keeps binaries out of the repo.
 - The enquiry form saves through `submitEnquiry` (`src/lib/enquiry.functions.ts`) into the `enquiries` table with the service-role client, then calls `notifyOwner`; validation lives in `src/lib/enquiry.schema.ts`. Why: visitors must never read enquiries, and every submission must be stored before any email.
+- Headings use the `heading-display` utility (upright, `--font-display`); do not add `italic` to headings. Why: the user asked for a more professional type style.
 - The theme is dark-only: tokens are defined once in `:root` in `src/styles.css` (no `.dark` block). Why: the brand is black and deep green with an ivory mark.
 - The logo is the uploaded artwork (`src/assets/brand/*.asset.json`) rendered as images by `src/components/site/Logo.tsx`; do not replace it with drawn shapes or text. Why: the user asked for their exact logo.

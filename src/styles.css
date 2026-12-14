@@ -76,7 +76,7 @@
   --color-brand-ink: var(--brand-ink);
   --color-ivory: var(--ivory);
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
 }
 
 :root {
@@ -144,14 +144,13 @@
   }
 }
 
-/* Big slanted uppercase headings, as on the original site. */
+/* Upright, tight uppercase headings: confident without the slant. */
 @utility heading-display {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-style: italic;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
 }
 
 @utility eyebrow {
@@ -166,9 +165,6 @@
   background-image: var(--gradient-text);
   background-clip: text;
   color: transparent;
-  /* Slanted letters overhang their box; pad every wrapped line so the gradient is not cut. */
-  padding-inline: 0.02em 0.18em;
-  box-decoration-break: clone;
 }
 
 @utility bg-panel-brand {
