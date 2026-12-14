@@ -383,74 +383,19 @@ main { counter-reset: sec; }
   }
 }
 
-/* Opening scene. Without the pin (no script, reduced motion) it is a plain hero followed by the statement. */
-.hero-scene { --a: 0; --q: 1; --mark-x: -22vw; --mark-y: -24vh; }
-@media (width >= 64rem) { .hero-scene { --mark-x: -25vw; --mark-y: 0vh; } }
-.lit-word { opacity: clamp(0.16, calc(var(--q) * (var(--n) + 3) - var(--i)), 1); }
-@media (width < 64rem) {
-  .hero-mark-slot { position: absolute; right: -3.5rem; bottom: 0.5rem; width: 15rem; opacity: 0.55; }
-}
-.hero-scene[data-pin="true"] {
-  height: 300vh;
-  --a: clamp(0, calc(var(--p, 0) / 0.3), 1);
-  --q: clamp(0, calc((var(--p, 0) - 0.3) / 0.5), 1);
-}
-.hero-scene[data-pin="true"] .hero-stage { position: sticky; top: 0; height: 100vh; min-height: 0; }
-.hero-scene[data-pin="true"] .hero-main { position: absolute; inset: 0; min-height: 0; }
-.hero-scene[data-pin="true"] .hero-copy {
-  opacity: calc(1 - var(--a) * 1.6);
-  transform: translateY(calc(var(--a) * -90px));
-}
-.hero-scene[data-pin="true"] .hero-mark {
-  transform: translate(calc(var(--a) * var(--mark-x)), calc(var(--a) * var(--mark-y))) scale(calc(1 + var(--a) * 1.5));
-  opacity: calc(1 - var(--a) * 0.9);
-  will-change: transform;
-}
-.hero-scene[data-pin="true"] .hero-statement {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: center;
-  padding-block: 5rem 0;
-  opacity: clamp(0, calc(var(--a) * 4 - 2.6), 1);
-}
-.hero-scene[data-pin="true"]:is([data-step="0"], [data-step="1"]) .hero-statement,
-.hero-scene[data-pin="true"]:not([data-step]) .hero-statement { visibility: hidden; }
-.hero-scene[data-pin="true"]:not([data-step="0"], [data-step="1"]) .hero-copy { visibility: hidden; }
-
-/* Always-moving backdrop behind the mark. */
+/* Background ribbons drift slowly and never stop; each one moves at its own pace. */
 @keyframes turn { to { rotate: 360deg; } }
-@keyframes ripple {
-  from { scale: 0.45; opacity: 0.7; }
-  to { scale: 1.08; opacity: 0; }
+@keyframes ribbon-drift {
+  from { transform: translate(-2.5%, 1.5%) rotate(-1.2deg) scale(1.12); }
+  to { transform: translate(2.5%, -1.5%) rotate(1.2deg) scale(1.12); }
 }
-@keyframes aurora {
-  0% { rotate: 0deg; scale: 0.95; }
-  50% { scale: 1.08; }
-  100% { rotate: 360deg; scale: 0.95; }
+.wave-ribbon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ribbon-drift calc(11s + var(--n, 0) * 3.5s) ease-in-out infinite alternate;
+  animation-delay: calc(var(--n, 0) * -4s);
 }
-.mark-aurora {
-  position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--brand), transparent 28%, var(--brand-glow) 50%, transparent 72%, var(--brand));
-  filter: blur(46px);
-  opacity: 0.55;
-  animation: aurora 14s linear infinite;
-}
-.mark-ripple {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid color-mix(in oklab, var(--ivory) 38%, transparent);
-  opacity: 0;
-  animation: ripple 5.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-  animation-delay: calc(var(--n, 0) * 1.8s);
-}
-.mark-orbit { position: absolute; inset: 15%; border-radius: 50%; border: 1px dashed color-mix(in oklab, var(--ivory) 16%, transparent); animation: turn 18s linear infinite; }
-.mark-orbit-inner { inset: 26%; animation-duration: 11s; animation-direction: reverse; }
-.mark-orbit span { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-glow); box-shadow: 0 0 18px 4px color-mix(in oklab, var(--brand-glow) 60%, transparent); }
-.mark-words { animation: turn 40s linear infinite; }
+.wave-ribbon:nth-child(even) { animation-direction: alternate-reverse; }
 
 /* Inner-page hero drifts back as it scrolls away. */
 .hero-exit {
@@ -541,7 +486,6 @@ main { counter-reset: sec; }
 .cta-ghost { opacity: 0.16; rotate: calc(var(--p, 0.5) * 50deg - 25deg); scale: calc(0.85 + var(--p, 0.5) * 0.4); }
 
 @media (prefers-reduced-motion: reduce) {
-  .mark-aurora, .mark-ripple, .mark-orbit, .mark-words { animation: none !important; }
-  .mark-ripple { display: none; }
+  .wave-ribbon { animation: none !important; }
   .odo-strip, .ring-scene[data-smooth="true"] .ring-track { transition: none; }
 }

@@ -2,8 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, type CSSProperties, type PointerEvent } from "react";
 
-import { GALLERY, HERO_RING_TEXT, IMAGES, STATEMENT } from "@/lib/content";
-import { cn } from "@/lib/utils";
+import { GALLERY, IMAGES } from "@/lib/content";
 
 import { LogoMark } from "./Logo";
 import { useScrollVar, WordRise } from "./motion";
@@ -12,104 +11,38 @@ import { WaveBackdrop } from "./WaveBackdrop";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
-/** The mark with its always-moving backdrop: glow, ripples, orbits and a turning ring of words. */
-function LivingMark() {
-  return (
-    <div className="hero-mark relative mx-auto aspect-square w-full max-w-md" aria-hidden="true">
-      <div className="mark-aurora" />
-      <span className="mark-ripple" />
-      <span className="mark-ripple" style={vars({ "--n": 1 })} />
-      <span className="mark-ripple" style={vars({ "--n": 2 })} />
-      <div className="mark-orbit">
-        <span />
-      </div>
-      <div className="mark-orbit mark-orbit-inner">
-        <span />
-      </div>
-      <svg viewBox="0 0 200 200" className="mark-words absolute inset-0 size-full">
-        <defs>
-          <path id="mark-circle" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0" />
-        </defs>
-        <text className="fill-ivory/55 text-[7.5px] font-semibold tracking-[0.34em] uppercase">
-          <textPath href="#mark-circle">{HERO_RING_TEXT}</textPath>
-        </text>
-      </svg>
-      <LogoMark className="float-slow absolute inset-0 m-auto w-[54%] drop-shadow-2xl" />
-    </div>
-  );
-}
-
-/** Opening scene: the hero stays pinned while the mark grows and the statement lights up word by word. */
+/** Opening screen: headline and buttons beside the still logo mark, over the drifting ribbons. */
 export function HeroScene() {
-  const { ref, active } = useScrollVar<HTMLElement>("pin");
-  const words = STATEMENT.text.split(" ");
   return (
-    <section ref={ref} data-pin={active} className="hero-scene relative isolate">
-      <div className="hero-stage relative flex min-h-screen flex-col overflow-hidden">
-        <WaveBackdrop />
-        <div className="hero-main flex min-h-screen flex-1 items-center pt-28 pb-16">
-          <div className="container-site grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="hero-copy relative z-10">
-              <p className="eyebrow rise-in">Campus activation × Influencer marketing</p>
-              <h1 className="heading-display mt-6 text-4xl sm:text-6xl lg:text-7xl">
-                <WordRise text="We connect brands with the" />
-                <WordRise text="culture" className="text-gradient-brand" start={5} />
-                <WordRise text="that moves the next generation." start={6} />
-              </h1>
-              <div className="rise-in mt-10 flex flex-wrap gap-3" style={vars({ "--i": 12 })}>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold tracking-wide text-primary-foreground uppercase hover:scale-[1.03]"
-                >
-                  Let's build a campaign <ArrowUpRight className="size-4" />
-                </Link>
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 rounded-full border border-ivory/40 px-6 py-3.5 text-xs font-bold tracking-wide uppercase hover:bg-ivory/10"
-                >
-                  Explore what we do <ArrowDown className="size-4" />
-                </Link>
-              </div>
-              <p className="rise-in mt-12 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase" style={vars({ "--i": 15 })}>
-                Real people. Real communities. Real influence.
-              </p>
-            </div>
-            <div className="hero-mark-slot rise-in" style={vars({ "--i": 8 })}>
-              <LivingMark />
-            </div>
+    <section className="relative isolate flex min-h-screen items-center overflow-hidden pt-28 pb-16">
+      <WaveBackdrop />
+      <div className="container-site grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="relative z-10">
+          <p className="eyebrow rise-in">Campus activation × Influencer marketing</p>
+          <h1 className="heading-display mt-6 text-4xl sm:text-6xl lg:text-7xl">
+            <WordRise text="We connect brands with the" />
+            <WordRise text="culture" className="text-gradient-brand" start={5} />
+            <WordRise text="that moves the next generation." start={6} />
+          </h1>
+          <div className="rise-in mt-10 flex flex-wrap gap-3" style={vars({ "--i": 12 })}>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold tracking-wide text-primary-foreground uppercase hover:scale-[1.03]"
+            >
+              Let's build a campaign <ArrowUpRight className="size-4" />
+            </Link>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-full border border-ivory/40 px-6 py-3.5 text-xs font-bold tracking-wide uppercase hover:bg-ivory/10"
+            >
+              Explore what we do <ArrowDown className="size-4" />
+            </Link>
           </div>
+          <p className="rise-in mt-12 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase" style={vars({ "--i": 15 })}>
+            Real people. Real communities. Real influence.
+          </p>
         </div>
-
-        <div className="hero-statement py-24">
-          <div className="container-site">
-            <p className="eyebrow sec-num">Who we are</p>
-            <p className="heading-display mt-6 max-w-5xl text-3xl sm:text-5xl lg:text-6xl" style={vars({ "--n": words.length })}>
-              {words.map((raw, i) => {
-                const accent = raw.startsWith("[");
-                const word = raw.replace(/[[\]]/g, "");
-                return (
-                  <span key={`${word}-${i}`} className={cn("lit-word", accent && "text-brand-glow")} style={vars({ "--i": i })}>
-                    {word}{" "}
-                  </span>
-                );
-              })}
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
-              {STATEMENT.sides.map((s) => (
-                <p key={s.label} className="text-sm text-foreground/85">
-                  <span className="eyebrow mb-1 block">{s.label}</span>
-                  {s.value}
-                </p>
-              ))}
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 rounded-full border border-ivory/40 px-5 py-3 text-xs font-bold tracking-wide uppercase hover:bg-ivory/10"
-              >
-                More about us <ArrowUpRight className="size-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
+        <LogoMark className="mx-auto w-40 drop-shadow-2xl sm:w-56 lg:w-72" />
       </div>
     </section>
   );

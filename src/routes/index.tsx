@@ -29,9 +29,9 @@ function Index() {
       <HeroScene />
       <ScrollBand words={BAND_WORDS} />
       <ScaleMedia />
-      <Worlds compact />
+      <Worlds />
       <ServicesList />
-      <Approach compact />
+      <Approach />
       <ImpactPanel />
       <Partners />
       <Network compact />

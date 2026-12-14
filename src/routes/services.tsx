@@ -4,7 +4,7 @@ import { Approach, CtaBand, PageHero, ServicesList, Worlds } from "@/components/
 
 const title = "Services — Campus Activations, Events & Influencer Marketing | VYBORA";
 const description =
-  "Campus activations, influencer marketing, brand activations, experiential marketing and end-to-end event execution. Seven core capabilities, one seamless team.";
+  "Campus activations, influencer marketing, brand activations, experiential marketing, creator partnerships and the creator economy. Seven core capabilities, one seamless team.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({

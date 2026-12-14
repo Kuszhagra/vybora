@@ -28,24 +28,13 @@ export const IMAGES = {
 
 export const BAND_WORDS = ["Campus", "Creators", "Culture", "Content", "Brands", "Experiences"] as const;
 
-export const HERO_RING_TEXT = "Campus × Creators × Brands × Culture × Campus × Creators × Brands × Culture ×";
-
-// Words in [brackets] are shown in the accent colour.
-export const STATEMENT = {
-  text: "A youth-first agency putting brands inside [campus] [culture] and [creator] [feeds] — on the ground and online.",
-  sides: [
-    { label: "On-ground", value: "Campus activation" },
-    { label: "Digital", value: "Influencer marketing" },
-  ],
-} as const;
-
 export const WORLDS = [
   {
     number: "01 / ON-GROUND",
     title: "Campus Activation",
     image: IMAGES.campus,
     alt: "Students gathered at a college campus event",
-    text: "Make your brand part of campus culture.",
+    text: "We take brands inside colleges with fests, sampling and student ambassadors, so students meet them in person.",
     points: [
       "Campus brand activations",
       "Product sampling and demonstrations",
@@ -59,7 +48,7 @@ export const WORLDS = [
     title: "Influencer Marketing",
     image: IMAGES.creator,
     alt: "A creator filming herself, surrounded by green light trails",
-    text: "Turn creator voices into brand influence.",
+    text: "We match brands with the right creators and run Reels, YouTube and UGC campaigns from brief to report.",
     points: [
       "Influencer discovery and selection",
       "Micro and macro creator campaigns",
@@ -92,19 +81,19 @@ export const SERVICES = [
     features: ["Campaign Strategy", "Creative Concepting", "Influencer Partnerships", "Social Media Management", "Content Production", "Performance Marketing"],
   },
   {
-    title: "Corporate & Youth Events",
-    short: "Launches, conferences and gatherings with youthful energy.",
-    features: ["Product Launches", "Conferences & Summits", "Award Ceremonies", "Team Building", "Hackathons", "Leadership Retreats"],
+    title: "Influencer Marketing",
+    short: "Creator campaigns planned, run and reported from brief to results.",
+    features: ["Influencer Discovery", "Micro & Macro Campaigns", "Instagram Reels", "YouTube Integrations", "UGC Content", "Campaign Reporting"],
   },
   {
-    title: "Brand Collaborations & Partnerships",
-    short: "Partnerships that align brands with culture, creators and communities.",
-    features: ["Co-branded Experiences", "Creator Partnerships", "IP Collaborations", "Cross-brand Campaigns", "Ambassador Programs", "Licensing Deals"],
+    title: "Creator Partnerships",
+    short: "Long-term tie-ups between brands and the creators their audience trusts.",
+    features: ["Brand Ambassadors", "Creator Matchmaking", "Co-created Content", "Product Seeding", "Event Appearances", "Contracts & Coordination"],
   },
   {
-    title: "End-to-End Event Execution",
-    short: "Concept, logistics, production and on-site delivery — one accountable team.",
-    features: ["Concept & Design", "Vendor Management", "Technical Production", "Logistics & Operations", "Safety & Compliance", "Post-Event Reporting"],
+    title: "Creator Economy",
+    short: "Helping creators grow, earn and work with brands through our network.",
+    features: ["Creator Network", "Campus Creators", "Brand Deals", "Content Guidance", "Community Building", "Creator Events"],
   },
 ] as const;
 
@@ -125,20 +114,24 @@ export const STATS = [
   { value: 500, suffix: "+", label: "Creators engaged" },
 ] as const;
 
+// A partner without a logo file yet has an empty src and is shown as its name.
 export const BRAND_PARTNERS = [
   ["jiosavaan", "JioSaavn"],
   ["monster", "Monster Energy"],
   ["redbull", "Red Bull"],
   ["abhibus", "AbhiBus"],
-  ["abros", "Abros"],
   ["amarujala", "Amar Ujala"],
-  ["burgersingh", "Burger Singh"],
   ["cadbury", "Cadbury"],
-  ["emoi", "Emoi"],
   ["ixigo", "iXigo"],
-  ["polkapop", "Polka Pop"],
-  ["rabrees", "Rabrees"],
   ["stockedge", "StockEdge"],
+  ["redchief", "Red Chief"],
+  ["acnestar", "Acne Star"],
+  ["collegerivals", "College Rivals"],
+  ["krafton", "Krafton"],
+  ["swish", "Swish"],
+  ["airindia", "Air India"],
+  ["campusshoes", "Campus Shoes"],
+  ["infinix", "Infinix"],
 ].map(([file, name]) => ({ name: name ?? "", src: asset(`brand-${file ?? ""}`) }));
 
 export const CAMPUS_PARTNERS = Array.from({ length: 14 }, (_, i) => ({

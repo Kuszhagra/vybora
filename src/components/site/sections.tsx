@@ -322,13 +322,17 @@ export function Partners() {
         eyebrow="Trusted by"
         title="Brand"
         accent="partners."
-        aside="13+ brands & counting"
+        aside={`${BRAND_PARTNERS.length}+ brands & counting`}
       />
-      <ul className="stagger grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-7">
+      <ul className="stagger grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-8">
         {BRAND_PARTNERS.map((b) => (
           <li key={b.name} className="flex flex-col items-center gap-2">
             <span className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-ivory p-3">
-              <img src={b.src} alt={b.name} loading="lazy" width={500} height={500} className="size-full object-contain" />
+              {b.src ? (
+                <img src={b.src} alt={b.name} loading="lazy" width={500} height={500} className="size-full object-contain" />
+              ) : (
+                <span aria-hidden="true" className="heading-display text-center text-sm leading-tight text-brand-ink sm:text-base">{b.name}</span>
+              )}
             </span>
             <span className="text-center text-xs text-muted-foreground">{b.name}</span>
           </li>
