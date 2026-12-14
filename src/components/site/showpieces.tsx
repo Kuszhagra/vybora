@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, type CSSProperties, type PointerEvent } from "react";
 
-import { GALLERY, IMAGES } from "@/lib/content";
+import { GALLERY, HERO_RING_TEXT, IMAGES } from "@/lib/content";
 
 import { LogoMark } from "./Logo";
 import { useScrollVar, WordRise } from "./motion";
@@ -10,6 +10,29 @@ import { Panel, SectionHead } from "./sections";
 import { WaveBackdrop } from "./WaveBackdrop";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
+
+/** The logo mark in a still setting: soft glow, glass disc, fine rings and a ring of words. Nothing here moves. */
+function MarkSeal() {
+  return (
+    <div className="mark-seal relative mx-auto aspect-square w-64 sm:w-80 lg:w-full lg:max-w-md">
+      <div className="mark-seal-glow" aria-hidden="true" />
+      <div className="mark-seal-disc" aria-hidden="true" />
+      <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute inset-0 size-full">
+        <defs>
+          <path id="seal-circle" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" />
+        </defs>
+        <circle cx="100" cy="100" r="97" className="fill-none stroke-ivory/15" strokeWidth="0.4" />
+        <circle cx="100" cy="100" r="79" className="fill-none stroke-ivory/20" strokeWidth="0.4" strokeDasharray="1 3" />
+        <text className="fill-ivory/60 text-[6.4px] font-semibold tracking-[0.3em] uppercase">
+          <textPath href="#seal-circle" textLength="548">{HERO_RING_TEXT}</textPath>
+        </text>
+        <circle cx="100" cy="3" r="1.6" className="fill-brand-glow" />
+        <circle cx="100" cy="197" r="1.6" className="fill-brand-glow" />
+      </svg>
+      <LogoMark className="absolute inset-0 m-auto w-[50%] drop-shadow-2xl" />
+    </div>
+  );
+}
 
 /** Opening screen: headline and buttons beside the still logo mark, over the drifting ribbons. */
 export function HeroScene() {
@@ -42,7 +65,7 @@ export function HeroScene() {
             Real people. Real communities. Real influence.
           </p>
         </div>
-        <LogoMark className="mx-auto w-40 drop-shadow-2xl sm:w-56 lg:w-72" />
+        <MarkSeal />
       </div>
     </section>
   );

@@ -383,6 +383,23 @@ main { counter-reset: sec; }
   }
 }
 
+/* Still setting around the home logo mark. */
+.mark-seal-glow {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--brand-glow) 34%, transparent), color-mix(in oklab, var(--brand) 30%, transparent) 42%, transparent 70%);
+}
+.mark-seal-disc {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--ivory) 18%, transparent);
+  background: radial-gradient(circle at 30% 25%, color-mix(in oklab, var(--brand) 55%, transparent), color-mix(in oklab, var(--background) 82%, transparent) 70%);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ivory) 22%, transparent), 0 40px 80px -30px oklch(0 0 0 / 80%);
+  backdrop-filter: blur(6px);
+}
+
 /* Greenish fog over the black page background: two soft layers that drift slowly behind everything. */
 @keyframes fog-drift {
   from { transform: translate3d(-4%, -2%, 0) scale(1); }
