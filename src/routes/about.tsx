@@ -27,7 +27,6 @@ function About() {
         eyebrow="About VYBORA"
         title="About"
         accent="VYBORA."
-        headingClassName="heading-about"
         text="We create experiences that move people. Youth-focused. Culture-driven. Execution-obsessed."
       />
       <Panel>
