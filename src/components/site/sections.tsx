@@ -88,18 +88,20 @@ export function PageHero({
   title,
   accent,
   text,
+  headingClassName = "heading-display",
 }: {
   eyebrow: string;
   title: string;
   accent: string;
   text: string;
+  headingClassName?: string;
 }) {
   return (
     <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden pt-32 pb-20">
       <WaveBackdrop />
       <div className="container-site text-center">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="heading-display mt-5 text-4xl sm:text-6xl">
+        <h1 className={`${headingClassName} mt-5 text-4xl sm:text-6xl`}>
           {title}
           <br />
           <span className="text-gradient-brand">{accent}</span>
