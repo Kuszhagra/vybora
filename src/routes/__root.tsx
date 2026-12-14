@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LogoMark } from "../components/site/Logo";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
+import { usePageMotion } from "../components/site/page-motion";
 
 function NotFoundComponent() {
   return (
@@ -134,6 +135,7 @@ function RootComponent() {
   const firstPath = useRef(pathname);
   const moved = useRef(false);
   if (pathname !== firstPath.current) moved.current = true;
+  usePageMotion(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -141,6 +143,7 @@ function RootComponent() {
       <div className="intro-splash" aria-hidden="true">
         <LogoMark className="w-28 sm:w-36" />
       </div>
+      <div className="scroll-progress" aria-hidden="true" />
       <SiteHeader />
       <main key={pathname} className={moved.current ? "page-enter" : "page-first"}>
         <Outlet />

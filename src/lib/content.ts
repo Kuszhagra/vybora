@@ -28,6 +28,17 @@ export const IMAGES = {
 
 export const BAND_WORDS = ["Campus", "Creators", "Culture", "Content", "Brands", "Experiences"] as const;
 
+export const HERO_RING_TEXT = "Campus × Creators × Brands × Culture × Campus × Creators × Brands × Culture ×";
+
+// Words in [brackets] are shown in the accent colour.
+export const STATEMENT = {
+  text: "A youth-first agency putting brands inside [campus] [culture] and [creator] [feeds] — on the ground and online.",
+  sides: [
+    { label: "On-ground", value: "Campus activation" },
+    { label: "Digital", value: "Influencer marketing" },
+  ],
+} as const;
+
 export const WORLDS = [
   {
     number: "01 / ON-GROUND",

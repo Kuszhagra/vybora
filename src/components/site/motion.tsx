@@ -29,6 +29,52 @@ export function useReveal<T extends HTMLElement>() {
   return { ref, state };
 }
 
+type ScrollMode = "through" | "pin" | "exit";
+
+/**
+ * Writes scroll progress (0 to 1) to --p on the element, plus data-step (0 to 10).
+ * through: from entering the screen to leaving it. pin: while a tall track holds a sticky stage.
+ * exit: while the element scrolls off the top. Skipped for reduced motion, so CSS fallbacks apply.
+ */
+export function useScrollVar<T extends HTMLElement>(mode: ScrollMode = "through") {
+  const ref = useRef<T>(null);
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    setActive(true);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const raw =
+        mode === "through"
+          ? (vh - r.top) / (vh + r.height)
+          : mode === "pin"
+            ? -r.top / Math.max(1, r.height - vh)
+            : -r.top / Math.max(1, r.height);
+      const p = Math.min(1, Math.max(0, raw));
+      el.style.setProperty("--p", p.toFixed(4));
+      const step = String(Math.floor(p * 10));
+      if (el.dataset["step"] !== step) el.dataset["step"] = step;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [mode]);
+  return { ref, active };
+}
+
 /** Headline words slide up one after another from behind a mask. */
 export function WordRise({
   text,
@@ -77,18 +123,22 @@ export function ScrollBand({ words }: { words: readonly string[] }) {
     };
   }, []);
   const loop = [0, 1, 2, 3].flatMap((round) => words.map((w, i) => ({ w, key: `${round}-${w}`, dim: i % 2 === 1 })));
-  return (
-    <div ref={ref} aria-hidden="true" className="overflow-hidden border-y border-border bg-brand-ink py-6 sm:py-8">
-      <div className="scroll-band-track">
-        {loop.map((item) => (
-          <span key={item.key} className="flex items-center gap-8 sm:gap-12">
-            <span className={cn("heading-display text-4xl sm:text-6xl", item.dim ? "text-ivory/30" : "text-ivory")}>
-              {item.w}
-            </span>
-            <span className="text-2xl text-brand-glow">/</span>
+  const row = (reverse: boolean) => (
+    <div className={cn("scroll-band-track", reverse && "scroll-band-reverse")}>
+      {loop.map((item) => (
+        <span key={item.key} className="flex items-center gap-8 sm:gap-12">
+          <span className={cn("heading-display text-5xl sm:text-7xl", item.dim !== reverse ? "text-outline" : "text-ivory")}>
+            {item.w}
           </span>
-        ))}
-      </div>
+          <span className="text-2xl text-brand-glow">/</span>
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <div ref={ref} aria-hidden="true" className="space-y-3 overflow-hidden border-y border-border bg-brand-ink py-6 sm:py-8">
+      {row(false)}
+      {row(true)}
     </div>
   );
 }

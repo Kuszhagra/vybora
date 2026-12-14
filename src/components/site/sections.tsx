@@ -18,7 +18,8 @@ import {
 } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-import { useReveal, WordRise } from "./motion";
+import { LogoMark } from "./Logo";
+import { useReveal, useScrollVar, WordRise } from "./motion";
 import { WaveBackdrop } from "./WaveBackdrop";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -69,7 +70,7 @@ export function SectionHead({
       )}
     >
       <div>
-        <p className="eyebrow">{eyebrow}</p>
+        <p className="eyebrow sec-num">{eyebrow}</p>
         <h2 className="heading-display mt-4 max-w-3xl text-4xl sm:text-5xl md:text-6xl">
           {title}
           {accent ? (
@@ -100,12 +101,14 @@ export function PageHero({
   text: string;
   headingClassName?: string;
 }) {
+  const { ref } = useScrollVar<HTMLElement>("exit");
   return (
-    <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden pt-32 pb-20">
+    <section ref={ref} className="relative isolate flex min-h-[78vh] items-center overflow-hidden pt-32 pb-20">
       <WaveBackdrop />
-      <div className="container-site text-center">
+      <LogoMark className="hero-exit-ghost pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[min(70vw,640px)]" />
+      <div className="hero-exit container-site text-center">
         <p className="eyebrow rise-in">{eyebrow}</p>
-        <h1 className={`${headingClassName} mt-5 text-4xl sm:text-6xl`}>
+        <h1 className={`${headingClassName} mt-5 text-5xl sm:text-7xl lg:text-8xl`}>
           <WordRise text={title} />
           <br />
           <WordRise text={accent} className="text-gradient-brand" start={title.split(" ").length} />
@@ -164,7 +167,7 @@ export function ServicesList({ detailed }: { detailed?: boolean }) {
         <ul className="stagger grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((s, i) => (
             <li key={s.title}>
-              <Link to="/services" className="group flex h-full min-h-28 flex-col justify-between gap-4 bg-card p-6 sm:min-h-40 sm:gap-8 hover:bg-secondary">
+              <Link to="/services" className="spot group flex h-full min-h-28 flex-col justify-between gap-4 bg-card p-6 sm:min-h-40 sm:gap-8 hover:bg-secondary">
                 <span className="flex items-center justify-between text-xs font-semibold text-brand-glow">
                   {num(i)}
                   <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-brand-glow" />
@@ -208,75 +211,97 @@ export function ServicesList({ detailed }: { detailed?: boolean }) {
 }
 
 export function Approach({ compact }: { compact?: boolean }) {
+  const last = APPROACH.length - 1;
   return (
-    <Panel className="bg-panel-brand shadow-panel">
+    <section className="container-site py-10 md:py-16">
       <SectionHead
         eyebrow="The VYBORA approach"
         title="One campaign. Two worlds."
         accent="More connections."
       />
-      <ol className="stagger grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+      <ol>
         {APPROACH.map((s, i) => (
-          <li key={s.title} className="border-t border-ivory/25 pt-5">
-            <span className="heading-display text-4xl text-brand-glow">{num(i)}</span>
-            <h3 className="mt-3 text-sm font-bold tracking-[0.12em] uppercase">{s.title}</h3>
-            {compact ? null : <p className="mt-2 text-sm leading-relaxed text-foreground/75">{s.text}</p>}
+          <li
+            key={s.title}
+            style={{ "--i": i } as CSSProperties}
+            className={cn(
+              "stack-card",
+              i === last ? "bg-brand text-brand-ink" : i % 2 ? "bg-card" : "bg-panel-brand",
+            )}
+          >
+            <div className="flex items-center justify-between text-[0.65rem] font-bold tracking-[0.2em] uppercase opacity-80">
+              <span>Step {num(i)}</span>
+              <span>
+                {num(i)} / {num(last)}
+              </span>
+            </div>
+            <h3 className="heading-display mt-10 text-5xl sm:text-7xl md:text-8xl">{s.title}</h3>
+            {compact ? null : <p className="mt-4 max-w-md text-base opacity-80">{s.text}</p>}
+            <span aria-hidden="true" className="heading-display stack-ghost">{num(i)}</span>
           </li>
         ))}
       </ol>
-    </Panel>
+    </section>
   );
 }
 
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  // Server and first paint show the real number; it only counts up once seen.
-  const [shown, setShown] = useState(value);
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / 1400);
-          setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
-          if (t < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+/** Each digit rolls into place like a counter wheel; the real number is always in the markup. */
+function Odometer({ value, suffix }: { value: number; suffix: string }) {
+  const { ref, state } = useReveal<HTMLSpanElement>();
   return (
-    <span ref={ref} className="tabular-nums">
-      {shown}
-      {suffix}
+    <span ref={ref} className="odometer">
+      <span className="sr-only">
+        {value}
+        {suffix}
+      </span>
+      <span aria-hidden="true">
+        {String(value)
+          .split("")
+          .map((d, i) => (
+            <span key={i} className="odo-col">
+              <span className="odo-strip" style={{ "--d": state === "hidden" ? 0 : Number(d), "--n": i } as CSSProperties}>
+                {DIGITS.map((n) => (
+                  <span key={n}>{n}</span>
+                ))}
+              </span>
+            </span>
+          ))}
+        {suffix}
+      </span>
     </span>
   );
 }
 
 export function StatsGrid() {
+  const [events, reach, brands, campuses, cities, creators] = STATS;
+  const small = [events, brands, campuses, cities];
   return (
-    <dl className="stagger grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
-      {STATS.map((s) => (
-        <div key={s.label} className="flex flex-col-reverse justify-end text-center">
-          <dt className="mt-3 text-[0.65rem] font-semibold tracking-[0.18em] text-foreground/70 uppercase">
-            {s.label}
-          </dt>
-          <dd className="font-display text-6xl text-ivory">
-            <Counter value={s.value} suffix={s.suffix} />
+    <dl className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="relative isolate col-span-2 flex min-h-64 flex-col justify-end overflow-hidden rounded-3xl bg-brand p-7 text-brand-ink sm:p-10 lg:row-span-2">
+        <span aria-hidden="true" className="heading-display text-outline-ink pointer-events-none absolute -top-4 right-2 -z-10 text-[8rem] leading-none sm:text-[12rem]">
+          {reach.value}
+        </span>
+        <dd className="heading-display text-7xl sm:text-9xl">
+          <Odometer value={reach.value} suffix={reach.suffix} />
+        </dd>
+        <dt className="mt-3 text-xs font-bold tracking-[0.18em] uppercase">{reach.label}</dt>
+      </div>
+      {small.map((s) => (
+        <div key={s.label} className="motion-card flex min-h-40 flex-col justify-between rounded-3xl border border-ivory/15 bg-brand-ink/55 p-6">
+          <dd className="heading-display text-5xl text-ivory sm:text-6xl">
+            <Odometer value={s.value} suffix={s.suffix} />
           </dd>
+          <dt className="text-[0.6rem] font-semibold tracking-[0.1em] text-foreground/70 uppercase sm:text-[0.65rem] sm:tracking-[0.18em]">{s.label}</dt>
         </div>
       ))}
+      <div className="motion-card col-span-2 flex flex-wrap items-end justify-between gap-4 rounded-3xl border border-ivory/15 bg-brand-ink/55 p-6 sm:p-8 lg:col-span-4">
+        <dd className="heading-display text-6xl text-ivory sm:text-8xl">
+          <Odometer value={creators.value} suffix={creators.suffix} />
+        </dd>
+        <dt className="text-xs font-semibold tracking-[0.18em] text-foreground/70 uppercase">{creators.label}</dt>
+      </div>
     </dl>
   );
 }
@@ -284,7 +309,7 @@ export function StatsGrid() {
 export function ImpactPanel() {
   return (
     <Panel className="bg-panel-brand shadow-panel">
-      <SectionHead eyebrow="Our impact" title="Measurable" accent="impact." center />
+      <SectionHead eyebrow="Our impact" title="Proof," accent="not promises." />
       <StatsGrid />
     </Panel>
   );
@@ -508,18 +533,22 @@ export function CtaBand({
   text?: string;
   button: string;
 }) {
+  const { ref } = useScrollVar<HTMLDivElement>("through");
   return (
-    <Panel className="border-0 bg-cta-brand text-center shadow-panel">
-      <h2 className="heading-display mx-auto max-w-3xl text-3xl sm:text-5xl">
-        {title} <span className="text-brand-ink">{accent}</span>
-      </h2>
-      {text ? <p className="mx-auto mt-5 max-w-xl text-base text-foreground/85">{text}</p> : null}
-      <Link
-        to="/contact"
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold tracking-wide text-primary-foreground uppercase transition-transform hover:scale-[1.03]"
-      >
-        {button} <ArrowRight className="size-4" />
-      </Link>
+    <Panel className="border-0 bg-cta-brand shadow-panel md:py-28">
+      <div ref={ref}>
+        <LogoMark className="cta-ghost pointer-events-none absolute -right-10 -bottom-16 -z-10 w-72 sm:w-[30rem]" />
+        <h2 className="heading-display max-w-4xl text-4xl sm:text-6xl md:text-7xl">
+          {title} <span className="text-brand-ink">{accent}</span>
+        </h2>
+        {text ? <p className="mt-5 max-w-xl text-base text-foreground/85">{text}</p> : null}
+        <Link
+          to="/contact"
+          className="mt-10 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-wide text-primary-foreground uppercase transition-transform hover:scale-[1.03]"
+        >
+          {button} <ArrowRight className="size-4" />
+        </Link>
+      </div>
     </Panel>
   );
 }
