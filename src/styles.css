@@ -383,6 +383,34 @@ main { counter-reset: sec; }
   }
 }
 
+/* Greenish fog over the black page background: two soft layers that drift slowly behind everything. */
+@keyframes fog-drift {
+  from { transform: translate3d(-4%, -2%, 0) scale(1); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.12); }
+}
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  animation: fog-drift 34s ease-in-out infinite alternate;
+}
+body::before {
+  background:
+    radial-gradient(38% 34% at 18% 22%, color-mix(in oklab, var(--brand) 42%, transparent), transparent 72%),
+    radial-gradient(34% 30% at 82% 30%, color-mix(in oklab, var(--brand-glow) 20%, transparent), transparent 70%),
+    radial-gradient(44% 36% at 60% 82%, color-mix(in oklab, var(--brand) 36%, transparent), transparent 74%);
+}
+body::after {
+  background:
+    radial-gradient(30% 28% at 72% 68%, color-mix(in oklab, var(--brand-glow) 14%, transparent), transparent 70%),
+    radial-gradient(36% 30% at 30% 70%, color-mix(in oklab, var(--brand) 30%, transparent), transparent 72%),
+    radial-gradient(28% 24% at 48% 18%, color-mix(in oklab, var(--brand) 26%, transparent), transparent 70%);
+  animation-duration: 47s;
+  animation-direction: alternate-reverse;
+}
+
 /* Background ribbons drift slowly and never stop; each one moves at its own pace. */
 @keyframes turn { to { rotate: 360deg; } }
 @keyframes ribbon-drift {
@@ -487,5 +515,6 @@ main { counter-reset: sec; }
 
 @media (prefers-reduced-motion: reduce) {
   .wave-ribbon { animation: none !important; }
+  body::before, body::after { animation: none !important; }
   .odo-strip, .ring-scene[data-smooth="true"] .ring-track { transition: none; }
 }

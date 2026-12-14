@@ -40,7 +40,7 @@ export function Panel({
       data-reveal={state}
       id={id}
       className={cn(
-        "container-site relative isolate overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 sm:px-10 md:px-14 md:py-20",
+        "container-site relative isolate overflow-hidden rounded-3xl border border-border bg-card/70 px-6 py-14 sm:px-10 md:px-14 md:py-20",
         className,
       )}
     >
