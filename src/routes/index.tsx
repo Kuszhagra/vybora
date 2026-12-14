@@ -77,7 +77,7 @@ function Index() {
             <div className="absolute inset-6 rounded-full bg-brand/25 blur-3xl" />
             <div className="absolute inset-0 rounded-full border border-ivory/15" />
             <div className="absolute inset-10 rounded-full border border-ivory/10" />
-            <LogoMark className="absolute inset-0 m-auto w-[62%] text-ivory drop-shadow-2xl" />
+            <LogoMark className="absolute inset-0 m-auto w-[62%] drop-shadow-2xl" />
             <div className="absolute right-0 bottom-2 flex size-28 rotate-12 items-center justify-center rounded-full bg-ivory text-center text-[0.65rem] leading-snug font-extrabold text-primary-foreground">
               CAMPUS
               <br />×<br />
