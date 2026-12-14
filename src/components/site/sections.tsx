@@ -127,10 +127,10 @@ export function Worlds() {
       {WORLDS.map((w, wi) => (
         <Panel key={w.title} className="p-0 sm:p-0 md:p-0">
           <div className="grid lg:grid-cols-2">
-            <div className={cn("relative min-h-72 overflow-hidden sm:min-h-96", wi % 2 === 1 && "lg:order-2")}>
-              <img src={w.image} alt={w.alt} loading="lazy" width={1536} height={960} className="absolute inset-0 size-full object-cover" />
+            <div className={cn("group relative min-h-72 overflow-hidden sm:min-h-96", wi % 2 === 1 && "lg:order-2")}>
+              <img src={w.image} alt={w.alt} loading="lazy" width={1536} height={960} className="brief-img absolute inset-0 size-full object-cover" />
               <div className="absolute inset-0 bg-linear-to-t from-background via-background/30 to-transparent" />
-              <dl className="absolute inset-x-6 bottom-6 flex gap-10 sm:inset-x-10 sm:bottom-10">
+              <dl className="brief-stats absolute inset-x-6 bottom-6 flex gap-10 sm:inset-x-10 sm:bottom-10">
                 {w.stats.map((s) => (
                   <div key={s.label}>
                     <dd className="heading-display text-4xl sm:text-5xl">{s.value}</dd>
@@ -147,14 +147,14 @@ export function Worlds() {
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">{w.text}</p>
               <ol className="stagger mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
                 {w.items.map((it, i) => (
-                  <li key={it.title} className="border-t border-border pt-4">
+                  <li key={it.title} className="brief-step pt-4">
                     <span className="text-xs font-semibold text-brand-glow">{num(i)}</span>
                     <h3 className="mt-2 text-base font-semibold">{it.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{it.text}</p>
                   </li>
                 ))}
               </ol>
-              <ul className="mt-9 flex flex-wrap gap-2">
+              <ul className="stagger mt-9 flex flex-wrap gap-2">
                 {w.points.map((p) => (
                   <li key={p} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-foreground/85">
                     {p}

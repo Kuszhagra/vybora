@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, type CSSProperties, type PointerEvent } from "react";
 
-import { GALLERY, HERO_RING_TEXT, IMAGES } from "@/lib/content";
+import { GALLERY, IMAGES, STATS } from "@/lib/content";
 
 import { LogoMark } from "./Logo";
 import { useScrollVar, WordRise } from "./motion";
@@ -11,25 +11,28 @@ import { WaveBackdrop } from "./WaveBackdrop";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
-/** The logo mark in a still setting: soft glow, glass disc, fine rings and a ring of words. Nothing here moves. */
+const SEAL_CHIPS = [
+  { stat: STATS[5], place: "flex -top-[5%] right-0 sm:top-[4%]" },
+  { stat: STATS[3], place: "hidden sm:flex top-[46%] -left-6" },
+  { stat: STATS[1], place: "flex -bottom-[5%] left-0 sm:left-auto sm:right-[6%] sm:bottom-[3%]" },
+] as const;
+
+/** The logo mark, large, in a still setting: soft glow, fading rings and three number tags. Nothing here moves. */
 function MarkSeal() {
   return (
-    <div className="mark-seal relative mx-auto aspect-square w-64 sm:w-80 lg:w-full lg:max-w-md">
+    <div className="relative mx-auto aspect-square w-72 sm:w-96 lg:w-full lg:max-w-lg">
       <div className="mark-seal-glow" aria-hidden="true" />
-      <div className="mark-seal-disc" aria-hidden="true" />
-      <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute inset-0 size-full">
-        <defs>
-          <path id="seal-circle" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" />
-        </defs>
-        <circle cx="100" cy="100" r="97" className="fill-none stroke-ivory/15" strokeWidth="0.4" />
-        <circle cx="100" cy="100" r="79" className="fill-none stroke-ivory/20" strokeWidth="0.4" strokeDasharray="1 3" />
-        <text className="fill-ivory/60 text-[6.4px] font-semibold tracking-[0.3em] uppercase">
-          <textPath href="#seal-circle" textLength="548">{HERO_RING_TEXT}</textPath>
-        </text>
-        <circle cx="100" cy="3" r="1.6" className="fill-brand-glow" />
-        <circle cx="100" cy="197" r="1.6" className="fill-brand-glow" />
-      </svg>
-      <LogoMark className="absolute inset-0 m-auto w-[50%] drop-shadow-2xl" />
+      <div className="mark-seal-rings" aria-hidden="true" />
+      <LogoMark className="mark-seal-logo absolute inset-0 m-auto w-[64%]" />
+      {SEAL_CHIPS.map(({ stat, place }) => (
+        <p key={stat.label} className={`mark-seal-chip absolute flex-col ${place}`}>
+          <span className="heading-display text-xl sm:text-2xl">
+            {stat.value}
+            {stat.suffix}
+          </span>
+          <span className="text-[0.6rem] tracking-[0.14em] text-foreground/70 uppercase">{stat.label}</span>
+        </p>
+      ))}
     </div>
   );
 }

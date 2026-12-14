@@ -28,8 +28,6 @@ export const IMAGES = {
 
 export const BAND_WORDS = ["Campus", "Creators", "Culture", "Content", "Brands", "Experiences"] as const;
 
-export const HERO_RING_TEXT = "Campus activation ✦ Influencer marketing ✦ Brands ✦ Creators ✦ Culture ✦";
-
 export const WORLDS = [
   {
     number: "ON-GROUND",
