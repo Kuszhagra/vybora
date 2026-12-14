@@ -5,13 +5,15 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
+  useRouterState,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LogoMark } from "../components/site/Logo";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
 
@@ -127,12 +129,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // The opening curtain only plays on the first page; later pages fade in right away.
+  const firstPath = useRef(pathname);
+  const moved = useRef(false);
+  if (pathname !== firstPath.current) moved.current = true;
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <div className="intro-splash" aria-hidden="true">
+        <LogoMark className="w-28 sm:w-36" />
+      </div>
       <SiteHeader />
-      <main>
+      <main key={pathname} className={moved.current ? "page-enter" : "page-first"}>
         <Outlet />
       </main>
       <SiteFooter />

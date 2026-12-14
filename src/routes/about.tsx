@@ -33,19 +33,8 @@ function About() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
             <p>
-              VYBORA was born from a simple truth: traditional marketing doesn't connect with Gen
-              Z. They don't watch ads — they experience brands. They don't follow campaigns — they
-              participate in culture.
-            </p>
-            <p>
-              We're a creative and experiential agency built for this reality. We don't just
-              organize events. We create cultural moments that live in memory, spread organically,
-              and drive real business results.
-            </p>
-            <p>
-              From campus festivals that draw 15,000 students to intimate brand activations that
-              spark genuine connection, we operate at the intersection of culture, creativity, and
-              execution.
+              Gen Z doesn't watch ads — they experience brands. We create the cultural moments
+              that make that happen.
             </p>
           </div>
           <h2 className="heading-display text-3xl sm:text-4xl">
@@ -62,14 +51,8 @@ function About() {
           </h2>
           <div className="space-y-5 text-sm leading-relaxed text-foreground/80 sm:text-base">
             <p>
-              Young audiences shape culture through the creators they follow, the communities they
-              belong to and the experiences they share. At VYBORA, we bring these worlds together.
-            </p>
-            <p>
-              We connect brands with student communities through impactful campus activations and
-              amplify those experiences through creators and influencer-led campaigns. From the
-              first interaction to the final impression, we make brands part of conversations that
-              matter.
+              We connect brands with student communities on campus and amplify those experiences
+              through creators.
             </p>
           </div>
         </div>

@@ -23,9 +23,10 @@ export const IMAGES = {
     "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1200&h=1500&fit=crop&q=75",
   campus:
     "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80",
-  creator:
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80",
+  creator: asset("world-creator"),
 } as const;
+
+export const BAND_WORDS = ["Campus", "Creators", "Culture", "Content", "Brands", "Experiences"] as const;
 
 export const WORLDS = [
   {
@@ -33,7 +34,7 @@ export const WORLDS = [
     title: "Campus Activation",
     image: IMAGES.campus,
     alt: "Students gathered at a college campus event",
-    text: "Make your brand part of campus culture. We take brands directly to college communities, creating experiences that encourage participation, interaction and genuine connections.",
+    text: "Make your brand part of campus culture.",
     points: [
       "Campus brand activations",
       "Product sampling and demonstrations",
@@ -46,8 +47,8 @@ export const WORLDS = [
     number: "02 / DIGITAL",
     title: "Influencer Marketing",
     image: IMAGES.creator,
-    alt: "A creator posing for a portrait",
-    text: "Turn creator voices into brand influence. We connect brands with relevant creators who tell stories through authentic content and meaningful audience engagement.",
+    alt: "A creator filming herself, surrounded by green light trails",
+    text: "Turn creator voices into brand influence.",
     points: [
       "Influencer discovery and selection",
       "Micro and macro creator campaigns",
@@ -61,51 +62,37 @@ export const WORLDS = [
 export const SERVICES = [
   {
     title: "College & University Events",
-    short:
-      "From campus festivals to freshers' parties, we design end-to-end student experiences that capture the energy of youth culture.",
-    more: "We handle everything — concept, production, artist management, brand partnerships, safety compliance, and post-event amplification.",
+    short: "End-to-end student experiences, from campus festivals to freshers' parties.",
     features: ["Campus Festivals", "Freshers' Parties", "Cultural Fests", "Tech Fests", "Sports Tournaments", "Alumni Meets"],
   },
   {
     title: "Brand Activations",
-    short:
-      "Immersive brand experiences that turn passive audiences into active participants, creating measurable engagement and lasting impressions.",
-    more: "We design activations that people seek out, not avoid.",
+    short: "Immersive brand experiences that turn audiences into participants.",
     features: ["Product Sampling", "Interactive Installations", "Pop-up Experiences", "Gamified Activations", "Influencer Events", "Retail Activations"],
   },
   {
     title: "Experiential Marketing",
-    short:
-      "Multi-sensory campaigns that blend physical and digital touchpoints, designed for shareability and cultural relevance.",
-    more: "We create experiences that live beyond the event.",
+    short: "Multi-sensory campaigns built for shareability and cultural relevance.",
     features: ["Immersive Environments", "AR/VR Experiences", "Social-First Design", "Community Building", "Content Amplification", "Measurement & ROI"],
   },
   {
     title: "Marketing Campaigns",
-    short:
-      "Integrated campaigns across social, influencer, on-ground and digital channels — unified by a strong creative core.",
-    more: "We don't do siloed thinking.",
+    short: "Integrated campaigns across social, influencer, on-ground and digital.",
     features: ["Campaign Strategy", "Creative Concepting", "Influencer Partnerships", "Social Media Management", "Content Production", "Performance Marketing"],
   },
   {
     title: "Corporate & Youth Events",
-    short:
-      "Conferences, product launches, and corporate gatherings reimagined with youthful energy and modern production values.",
-    more: "B2B doesn't have to be boring.",
+    short: "Launches, conferences and gatherings with youthful energy.",
     features: ["Product Launches", "Conferences & Summits", "Award Ceremonies", "Team Building", "Hackathons", "Leadership Retreats"],
   },
   {
     title: "Brand Collaborations & Partnerships",
-    short:
-      "Strategic partnerships that align brands with culture, creators and communities for authentic co-creation.",
-    more: "We matchmake brands with the right cultural partners.",
+    short: "Partnerships that align brands with culture, creators and communities.",
     features: ["Co-branded Experiences", "Creator Partnerships", "IP Collaborations", "Cross-brand Campaigns", "Ambassador Programs", "Licensing Deals"],
   },
   {
     title: "End-to-End Event Execution",
-    short:
-      "Complete production management — concept, logistics, vendor coordination, technical production and on-site delivery.",
-    more: "One point of accountability.",
+    short: "Concept, logistics, production and on-site delivery — one accountable team.",
     features: ["Concept & Design", "Vendor Management", "Technical Production", "Logistics & Operations", "Safety & Compliance", "Post-Event Reporting"],
   },
 ] as const;
@@ -186,11 +173,11 @@ export const NETWORK = [
 ] as const;
 
 export const WHY = [
-  { title: "Youth Culture", text: "We understand the audience because we're close to it. We live in the same spaces, speak the same language, and know what moves them." },
-  { title: "Creative Thinking", text: "Ideas designed to stand out, not blend in. We challenge conventions and create ideas that demand attention in crowded feeds and campuses." },
-  { title: "Experiential Execution", text: "We turn concepts into real-world experiences. From ideation to on-ground delivery, we handle every detail with precision and passion." },
-  { title: "Brand Integration", text: "Brands become part of the experience, not interruptions. We weave brand narratives naturally into moments people actually enjoy." },
-  { title: "End-to-End Execution", text: "From concept to production to final execution. One team, seamless delivery, no handoffs, no dilution of the creative vision." },
+  { title: "Youth Culture", text: "We understand the audience because we're close to it." },
+  { title: "Creative Thinking", text: "Ideas designed to stand out, not blend in." },
+  { title: "Experiential Execution", text: "We turn concepts into real-world experiences." },
+  { title: "Brand Integration", text: "Brands become part of the experience, not interruptions." },
+  { title: "End-to-End Execution", text: "From concept to production to final execution." },
 ] as const;
 
 export const BELIEFS = [
@@ -213,25 +200,25 @@ export const VALUES = [
 
 export const TESTIMONIALS = [
   {
-    quote: "VYBORA understood the audience, understood the energy and delivered an experience that exceeded expectations. The campus activation for Monster Energy was one of our most successful youth campaigns to date.",
+    quote: "VYBORA understood the audience, understood the energy and delivered an experience that exceeded expectations.",
     name: "Rohit Sharma",
     role: "Brand Director, Monster Energy India",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
   },
   {
-    quote: "Partnering with VYBORA felt like having an extension of our own team. They brought creative thinking, flawless execution, and a deep understanding of student culture that's rare to find.",
+    quote: "Partnering with VYBORA felt like having an extension of our own team.",
     name: "Priya Patel",
     role: "Marketing Head, Nescafé South Asia",
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face",
   },
   {
-    quote: "The Inter-College Gaming Championship they executed for us set a new benchmark for esports activations in India. Production quality, engagement, brand integration — everything was top-tier.",
+    quote: "The Inter-College Gaming Championship they executed for us set a new benchmark for esports activations in India.",
     name: "Amit Krishnan",
     role: "Senior Brand Manager, Predator Energy",
     avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
   },
   {
-    quote: "VYBORA doesn't just execute events — they create cultural moments. Our Campus Fashion Week became the most talked-about student event of the season, with organic reach we couldn't have bought.",
+    quote: "VYBORA doesn't just execute events — they create cultural moments.",
     name: "Sneha Reddy",
     role: "Founder & Creative Director, Hilary Rhodha",
     avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",

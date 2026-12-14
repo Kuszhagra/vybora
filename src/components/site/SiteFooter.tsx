@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Instagram, Mail, Phone } from "lucide-react";
 
+import logoAsset from "@/assets/brand/vybora-logo.png.asset.json";
 import { CONTACT } from "@/lib/content";
 
 import { Logo } from "./Logo";
@@ -20,10 +21,6 @@ export function SiteFooter() {
               Creating moments.
               <br />
               Building experiences.
-            </p>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Where campus culture meets creator influence. Connecting brands, creators and the next
-              generation.
             </p>
           </div>
           <div>
@@ -76,6 +73,15 @@ export function SiteFooter() {
           </Link>
         </div>
       </div>
+      <img
+        src={logoAsset.url}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={817}
+        height={176}
+        className="container-site -mb-[4%] h-auto opacity-25 mask-b-from-20% mask-b-to-95%"
+      />
     </footer>
   );
 }

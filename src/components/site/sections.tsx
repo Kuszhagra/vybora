@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Pause, Play, Quote } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import {
   APPROACH,
@@ -18,6 +18,7 @@ import {
 } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
+import { useReveal, WordRise } from "./motion";
 import { WaveBackdrop } from "./WaveBackdrop";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -31,8 +32,11 @@ export function Panel({
   className?: string;
   id?: string;
 }) {
+  const { ref, state } = useReveal<HTMLElement>();
   return (
     <section
+      ref={ref}
+      data-reveal={state}
       id={id}
       className={cn(
         "container-site relative isolate overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 sm:px-10 md:px-14 md:py-20",
@@ -100,42 +104,42 @@ export function PageHero({
     <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden pt-32 pb-20">
       <WaveBackdrop />
       <div className="container-site text-center">
-        <p className="eyebrow">{eyebrow}</p>
+        <p className="eyebrow rise-in">{eyebrow}</p>
         <h1 className={`${headingClassName} mt-5 text-4xl sm:text-6xl`}>
-          {title}
+          <WordRise text={title} />
           <br />
-          <span className="text-gradient-brand">{accent}</span>
+          <WordRise text={accent} className="text-gradient-brand" start={title.split(" ").length} />
         </h1>
-        <p className="mx-auto mt-6 max-w-xl text-base text-muted-foreground">{text}</p>
+        <p className="rise-in mx-auto mt-6 max-w-xl text-base text-muted-foreground" style={{ "--i": 8 } as CSSProperties}>
+          {text}
+        </p>
       </div>
     </section>
   );
 }
 
-export function Worlds() {
+export function Worlds({ compact }: { compact?: boolean }) {
   return (
     <Panel>
       <SectionHead
         eyebrow="What we do"
         title="One ecosystem."
         accent="Two powerful worlds."
-        aside="We connect offline experiences with online influence — helping brands show up in the places young audiences live, learn and scroll."
       />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="stagger grid gap-5 md:grid-cols-2">
         {WORLDS.map((w) => (
-          <article key={w.title} className="overflow-hidden rounded-2xl border border-border bg-background">
-            <div className="relative aspect-[16/10]">
-              <img src={w.image} alt={w.alt} loading="lazy" className="size-full object-cover" />
+          <article key={w.title} className="group motion-card overflow-hidden rounded-2xl border border-border bg-background">
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <img src={w.image} alt={w.alt} loading="lazy" width={1536} height={960} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-linear-to-t from-background via-background/20 to-transparent" />
             </div>
             <div className="p-7 sm:p-8">
               <p className="eyebrow">{w.number}</p>
               <h3 className="heading-display mt-3 text-2xl">{w.title}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{w.text}</p>
-              <ul className="mt-5 space-y-2 text-sm text-foreground/90">
+              {compact ? null : <p className="mt-3 text-sm text-muted-foreground">{w.text}</p>}
+              <ul className="mt-5 flex flex-wrap gap-2">
                 {w.points.map((p) => (
-                  <li key={p} className="flex gap-3">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-glow" />
+                  <li key={p} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-foreground/85">
                     {p}
                   </li>
                 ))}
@@ -155,8 +159,27 @@ export function ServicesList({ detailed }: { detailed?: boolean }) {
         eyebrow={detailed ? "Our capabilities" : "Services"}
         title={detailed ? "Seven core" : "What we"}
         accent={detailed ? "capabilities." : "do."}
-        aside="Seven core capabilities. One seamless team. End-to-end delivery."
       />
+      {!detailed ? (
+        <ul className="stagger grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s, i) => (
+            <li key={s.title}>
+              <Link to="/services" className="group flex h-full min-h-28 flex-col justify-between gap-4 bg-card p-6 sm:min-h-40 sm:gap-8 hover:bg-secondary">
+                <span className="flex items-center justify-between text-xs font-semibold text-brand-glow">
+                  {num(i)}
+                  <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-brand-glow" />
+                </span>
+                <h3 className="heading-display text-xl">{s.title}</h3>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link to="/services" className="bg-panel-brand flex h-full min-h-20 items-end sm:min-h-40 justify-between gap-4 p-6 text-sm font-semibold">
+              See every service <ArrowRight className="size-4" />
+            </Link>
+          </li>
+        </ul>
+      ) : (
       <ol className="divide-y divide-border">
         {SERVICES.map((s, i) => (
           <li key={s.title} className="grid gap-3 py-7 sm:grid-cols-[5rem_minmax(0,1fr)]">
@@ -165,7 +188,6 @@ export function ServicesList({ detailed }: { detailed?: boolean }) {
               <h3 className="text-lg font-semibold sm:text-xl">{s.title}</h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 {s.short}
-                {detailed ? ` ${s.more}` : ""}
               </p>
               {detailed ? (
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -180,30 +202,25 @@ export function ServicesList({ detailed }: { detailed?: boolean }) {
           </li>
         ))}
       </ol>
-      {!detailed ? (
-        <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-glow hover:text-foreground">
-          See every service in detail <ArrowRight className="size-4" />
-        </Link>
-      ) : null}
+      )}
     </Panel>
   );
 }
 
-export function Approach() {
+export function Approach({ compact }: { compact?: boolean }) {
   return (
     <Panel className="bg-panel-brand shadow-panel">
       <SectionHead
         eyebrow="The VYBORA approach"
         title="One campaign. Two worlds."
         accent="More connections."
-        aside="A campus activation creates a real-world experience. Creators amplify that experience online. The audience participates, shares and remembers the brand."
       />
-      <ol className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="stagger grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
         {APPROACH.map((s, i) => (
           <li key={s.title} className="border-t border-ivory/25 pt-5">
             <span className="heading-display text-4xl text-brand-glow">{num(i)}</span>
             <h3 className="mt-3 text-sm font-bold tracking-[0.12em] uppercase">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-foreground/75">{s.text}</p>
+            {compact ? null : <p className="mt-2 text-sm leading-relaxed text-foreground/75">{s.text}</p>}
           </li>
         ))}
       </ol>
@@ -249,7 +266,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function StatsGrid() {
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+    <dl className="stagger grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
       {STATS.map((s) => (
         <div key={s.label} className="flex flex-col-reverse justify-end text-center">
           <dt className="mt-3 text-[0.65rem] font-semibold tracking-[0.18em] text-foreground/70 uppercase">
@@ -282,7 +299,7 @@ export function Partners() {
         accent="partners."
         aside="13+ brands & counting"
       />
-      <ul className="grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-7">
+      <ul className="stagger grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-7">
         {BRAND_PARTNERS.map((b) => (
           <li key={b.name} className="flex flex-col items-center gap-2">
             <span className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-ivory p-3">
@@ -311,21 +328,20 @@ export function Partners() {
   );
 }
 
-export function Network() {
+export function Network({ compact }: { compact?: boolean }) {
   return (
     <Panel>
       <SectionHead
         eyebrow="Our network"
         title="Built for brands."
         accent="Powered by communities."
-        aside="Different people. Shared energy. We bring the right partners together to make youth-focused campaigns happen."
       />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="stagger grid gap-4 md:grid-cols-3">
         {NETWORK.map((n) => (
-          <article key={n.title} className="flex flex-col rounded-2xl border border-border bg-background p-7">
+          <article key={n.title} className="motion-card flex flex-col rounded-2xl border border-border bg-background p-7">
             <span aria-hidden="true" className="text-3xl text-brand-glow">{n.symbol}</span>
             <h3 className="mt-6 text-xl font-semibold">{n.title}</h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{n.text}</p>
+            {compact ? <span className="flex-1" /> : <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{n.text}</p>}
             <Link
               to="/contact"
               search={{ interest: n.interest }}
@@ -348,9 +364,8 @@ export function Why() {
         eyebrow="Why VYBORA"
         title="We don't just reach youth."
         accent="We move with them."
-        aside="Culture-first thinking. Relevant creator connections. Campus-level execution. One coordinated approach designed to turn attention into participation and experiences into conversations."
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {WHY.map((w, i) => (
           <article key={w.title} className="motion-card rounded-2xl border border-border bg-brand-deep/60 p-7 backdrop-blur-sm">
             <p className="eyebrow">{num(i)}</p>
@@ -363,16 +378,16 @@ export function Why() {
   );
 }
 
-function CardGrid({ items }: { items: readonly { title: string; text: string }[] }) {
+function CardGrid({ items, compact }: { items: readonly { title: string; text: string }[]; compact?: boolean }) {
   return (
-    <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="stagger grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((v, i) => (
         <div key={v.title} className="motion-card border-t border-border pt-5">
           <h3 className="text-sm font-bold tracking-[0.08em] uppercase">
             <span className="text-brand-glow">{num(i)} / </span>
             {v.title}
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
+          {compact ? null : <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.text}</p>}
         </div>
       ))}
     </div>
@@ -383,7 +398,7 @@ export function Beliefs() {
   return (
     <Panel>
       <SectionHead eyebrow="What we believe" title="Good campaigns start with" accent="good connections." />
-      <CardGrid items={BELIEFS} />
+      <CardGrid items={BELIEFS} compact />
     </Panel>
   );
 }
@@ -463,7 +478,7 @@ export function Gallery() {
   return (
     <Panel className="bg-panel-brand">
       <SectionHead eyebrow="Visual gallery" title="Moments" accent="captured." />
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <ul className="stagger grid grid-cols-2 gap-3 md:grid-cols-4">
         {GALLERY.map((g) => (
           <li
             key={g.n}
@@ -472,11 +487,10 @@ export function Gallery() {
             <img src={g.src} alt={g.alt} loading="lazy" className="size-full object-cover transition-transform duration-500 hover:scale-105" />
           </li>
         ))}
-        <li className="col-span-2 flex items-center rounded-xl border border-ivory/20 p-6 md:aspect-[2/1]">
-          <p className="text-sm leading-relaxed text-foreground/80 sm:text-base">
-            Every frame tells a story. Every moment matters. This is just a glimpse of what we've
-            created together.
-          </p>
+        <li className="col-span-2 md:aspect-[2/1]">
+          <Link to="/contact" className="heading-display flex size-full items-end justify-between gap-4 rounded-xl border border-ivory/20 p-6 text-2xl hover:bg-ivory/10 sm:text-3xl">
+            Let's make the next one <ArrowUpRight className="size-7 shrink-0" />
+          </Link>
         </li>
       </ul>
     </Panel>

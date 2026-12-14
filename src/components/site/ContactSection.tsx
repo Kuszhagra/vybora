@@ -63,10 +63,8 @@ export function ContactSection({ defaultInterest, asPageTitle }: { defaultIntere
           <p className="mt-4 font-display text-2xl leading-tight">
             Let's create your next big connection.
           </p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Tell us what you're building, launching or imagining. Whether you're a brand looking to
-            activate campuses, a creator seeking collaborations or a student wanting to join our
-            network, we'd love to hear from you.
+          <p className="mt-4 max-w-md text-sm text-muted-foreground">
+            Brand, creator or student — tell us what you're building.
           </p>
           <ul className="mt-8 space-y-4">
             <li className="flex items-center gap-4">
