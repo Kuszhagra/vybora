@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site copy, partner lists and image lists live in `src/lib/content.ts`; page files only arrange sections. Why: old-site and new-brief text are merged in one place.
+- Shared page sections live in `src/components/site/sections.tsx` and are reused across routes. Why: the home page and inner pages show the same blocks.
+- Uploaded/downloaded images are CDN pointers in `src/assets/vybora/*.asset.json`, read through the `asset()` helper in `src/lib/content.ts`. Why: keeps binaries out of the repo.
+- The enquiry form saves through `submitEnquiry` (`src/lib/enquiry.functions.ts`) into the `enquiries` table with the service-role client, then calls `notifyOwner`; validation lives in `src/lib/enquiry.schema.ts`. Why: visitors must never read enquiries, and every submission must be stored before any email.
+- The theme is dark-only: tokens are defined once in `:root` in `src/styles.css` (no `.dark` block). Why: the brand is black and deep green with an ivory mark.
