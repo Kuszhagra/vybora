@@ -60,7 +60,7 @@ export function ContactSection({ defaultInterest, asPageTitle }: { defaultIntere
           <Title className="heading-display mt-4 text-5xl sm:text-6xl">
             Let's <span className="text-gradient-brand">talk.</span>
           </Title>
-          <p className="mt-4 font-display text-lg font-bold uppercase">
+          <p className="mt-4 font-display text-2xl leading-tight">
             Let's create your next big connection.
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">

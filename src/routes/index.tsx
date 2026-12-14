@@ -102,7 +102,7 @@ function Index() {
               connections between brands and young audiences through events, activations, campaigns
               and experiences.
             </p>
-            <p className="mt-8 font-display text-xl leading-tight font-bold uppercase sm:text-2xl">
+            <p className="mt-8 font-display text-2xl leading-tight sm:text-3xl">
               The next generation doesn't just watch brands. They experience them.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">

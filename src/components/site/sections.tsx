@@ -66,7 +66,7 @@ export function SectionHead({
     >
       <div>
         <p className="eyebrow">{eyebrow}</p>
-        <h2 className="heading-display mt-4 max-w-3xl text-4xl sm:text-5xl md:text-6xl">
+        <h2 className="heading-display mt-4 max-w-3xl text-5xl sm:text-6xl md:text-7xl">
           {title}
           {accent ? (
             <>
@@ -160,7 +160,7 @@ export function ServicesList({ detailed }: { detailed?: boolean }) {
           <li key={s.title} className="grid gap-3 py-7 sm:grid-cols-[5rem_minmax(0,1fr)]">
             <span className="heading-display text-3xl text-brand-glow/60">{num(i)}</span>
             <div className="min-w-0">
-              <h3 className="font-display text-xl font-bold sm:text-2xl">{s.title}</h3>
+              <h3 className="text-lg font-semibold sm:text-xl">{s.title}</h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 {s.short}
                 {detailed ? ` ${s.more}` : ""}
@@ -253,7 +253,7 @@ export function StatsGrid() {
           <dt className="mt-3 text-[0.65rem] font-semibold tracking-[0.18em] text-foreground/70 uppercase">
             {s.label}
           </dt>
-          <dd className="font-display text-5xl font-bold text-ivory">
+          <dd className="font-display text-6xl text-ivory">
             <Counter value={s.value} suffix={s.suffix} />
           </dd>
         </div>
@@ -322,7 +322,7 @@ export function Network() {
         {NETWORK.map((n) => (
           <article key={n.title} className="flex flex-col rounded-2xl border border-border bg-background p-7">
             <span aria-hidden="true" className="text-3xl text-brand-glow">{n.symbol}</span>
-            <h3 className="mt-6 font-display text-2xl font-bold">{n.title}</h3>
+            <h3 className="mt-6 text-xl font-semibold">{n.title}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{n.text}</p>
             <Link
               to="/contact"
@@ -352,7 +352,7 @@ export function Why() {
         {WHY.map((w, i) => (
           <article key={w.title} className="rounded-2xl border border-border bg-brand-deep/60 p-7 backdrop-blur-sm">
             <p className="eyebrow">{num(i)}</p>
-            <h3 className="mt-6 font-display text-xl font-bold uppercase">{w.title}</h3>
+            <h3 className="mt-6 text-lg font-semibold">{w.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-foreground/75">{w.text}</p>
           </article>
         ))}
