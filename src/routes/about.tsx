@@ -48,7 +48,7 @@ function About() {
               execution.
             </p>
           </div>
-          <h2 className="heading-display text-4xl sm:text-5xl">
+          <h2 className="heading-display text-3xl sm:text-4xl">
             We understand youth culture.{" "}
             <span className="text-gradient-brand">We build experiences around it.</span>
           </h2>

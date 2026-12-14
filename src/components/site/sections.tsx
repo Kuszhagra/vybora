@@ -66,7 +66,7 @@ export function SectionHead({
     >
       <div>
         <p className="eyebrow">{eyebrow}</p>
-        <h2 className="heading-display mt-4 max-w-3xl text-5xl sm:text-6xl md:text-7xl">
+        <h2 className="heading-display mt-4 max-w-3xl text-4xl sm:text-5xl md:text-6xl">
           {title}
           {accent ? (
             <>
@@ -99,7 +99,7 @@ export function PageHero({
       <WaveBackdrop />
       <div className="container-site text-center">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="heading-display mt-5 text-5xl sm:text-7xl">
+        <h1 className="heading-display mt-5 text-4xl sm:text-6xl">
           {title}
           <br />
           <span className="text-gradient-brand">{accent}</span>
@@ -128,7 +128,7 @@ export function Worlds() {
             </div>
             <div className="p-7 sm:p-8">
               <p className="eyebrow">{w.number}</p>
-              <h3 className="heading-display mt-3 text-3xl">{w.title}</h3>
+              <h3 className="heading-display mt-3 text-2xl">{w.title}</h3>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{w.text}</p>
               <ul className="mt-5 space-y-2 text-sm text-foreground/90">
                 {w.points.map((p) => (
@@ -294,7 +294,7 @@ export function Partners() {
       <div className="mt-16 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Where the experiences happen</p>
-          <h3 className="heading-display mt-3 text-3xl sm:text-4xl">Campus partners</h3>
+          <h3 className="heading-display mt-3 text-2xl sm:text-3xl">Campus partners</h3>
         </div>
         <p className="text-sm text-muted-foreground">14+ campuses nationwide</p>
       </div>
@@ -492,7 +492,7 @@ export function CtaBand({
 }) {
   return (
     <Panel className="border-0 bg-cta-brand text-center shadow-panel">
-      <h2 className="heading-display mx-auto max-w-3xl text-4xl sm:text-6xl">
+      <h2 className="heading-display mx-auto max-w-3xl text-3xl sm:text-5xl">
         {title} <span className="text-brand-ink">{accent}</span>
       </h2>
       {text ? <p className="mx-auto mt-5 max-w-xl text-base text-foreground/85">{text}</p> : null}

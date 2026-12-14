@@ -57,7 +57,7 @@ export function ContactSection({ defaultInterest, asPageTitle }: { defaultIntere
       <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow">Get in touch</p>
-          <Title className="heading-display mt-4 text-5xl sm:text-6xl">
+          <Title className="heading-display mt-4 text-4xl sm:text-5xl">
             Let's <span className="text-gradient-brand">talk.</span>
           </Title>
           <p className="mt-4 font-display text-2xl leading-tight">
@@ -105,7 +105,7 @@ export function ContactSection({ defaultInterest, asPageTitle }: { defaultIntere
         {sent ? (
           <div role="status" className="flex flex-col items-start justify-center rounded-2xl border border-border bg-background p-8 sm:p-10">
             <CheckCircle2 className="size-10 text-brand-glow" />
-            <h3 className="heading-display mt-5 text-3xl">Enquiry sent.</h3>
+            <h3 className="heading-display mt-5 text-2xl">Enquiry sent.</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Thank you — we've received your message and will be in touch.
             </p>

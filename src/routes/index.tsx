@@ -46,7 +46,7 @@ function Index() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <p className="eyebrow">Campus activation × Influencer marketing</p>
-            <h1 className="heading-display mt-6 text-5xl sm:text-6xl lg:text-7xl">
+            <h1 className="heading-display mt-6 text-4xl sm:text-5xl lg:text-6xl">
               We connect brands with the <span className="text-gradient-brand">culture</span> that
               moves the next generation.
             </h1>
@@ -93,7 +93,7 @@ function Index() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="eyebrow">About VYBORA</p>
-            <h2 className="heading-display mt-4 text-4xl sm:text-5xl">
+            <h2 className="heading-display mt-4 text-3xl sm:text-4xl">
               We understand youth culture.{" "}
               <span className="text-gradient-brand">We build experiences around it.</span>
             </h2>

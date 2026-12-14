@@ -76,7 +76,7 @@
   --color-brand-ink: var(--brand-ink);
   --color-ivory: var(--ivory);
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Sora", system-ui, sans-serif;
 }
 
 :root {
@@ -147,9 +147,9 @@
 /* Big headings: a display serif in sentence case, set against plain sans body text. */
 @utility heading-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
 @utility eyebrow {
