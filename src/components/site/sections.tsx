@@ -121,37 +121,58 @@ export function PageHero({
   );
 }
 
-export function Worlds({ compact }: { compact?: boolean }) {
+export function Worlds() {
   return (
-    <Panel>
-      <SectionHead
-        eyebrow="What we do"
-        title="One ecosystem."
-        accent="Two powerful worlds."
-      />
-      <div className="stagger grid gap-5 md:grid-cols-2">
-        {WORLDS.map((w) => (
-          <article key={w.title} className="group motion-card overflow-hidden rounded-2xl border border-border bg-background">
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <img src={w.image} alt={w.alt} loading="lazy" width={1536} height={960} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-linear-to-t from-background via-background/20 to-transparent" />
+    <>
+      {WORLDS.map((w, wi) => (
+        <Panel key={w.title} className="p-0 sm:p-0 md:p-0">
+          <div className="grid lg:grid-cols-2">
+            <div className={cn("relative min-h-72 overflow-hidden sm:min-h-96", wi % 2 === 1 && "lg:order-2")}>
+              <img src={w.image} alt={w.alt} loading="lazy" width={1536} height={960} className="absolute inset-0 size-full object-cover" />
+              <div className="absolute inset-0 bg-linear-to-t from-background via-background/30 to-transparent" />
+              <dl className="absolute inset-x-6 bottom-6 flex gap-10 sm:inset-x-10 sm:bottom-10">
+                {w.stats.map((s) => (
+                  <div key={s.label}>
+                    <dd className="heading-display text-4xl sm:text-5xl">{s.value}</dd>
+                    <dt className="mt-1 text-xs tracking-[0.12em] text-foreground/80 uppercase">{s.label}</dt>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <div className="p-7 sm:p-8">
-              <p className="eyebrow">{w.number}</p>
-              <h3 className="heading-display mt-3 text-2xl">{w.title}</h3>
-              {compact ? null : <p className="mt-3 text-sm text-muted-foreground">{w.text}</p>}
-              <ul className="mt-5 flex flex-wrap gap-2">
+            <div className="px-6 py-12 sm:px-10 md:px-14 md:py-16">
+              <p className="eyebrow sec-num">{w.number}</p>
+              <h2 className="heading-display mt-4 text-4xl sm:text-5xl">
+                {w.title}. <span className="text-gradient-brand">{w.accent}</span>
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">{w.text}</p>
+              <ol className="stagger mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                {w.items.map((it, i) => (
+                  <li key={it.title} className="border-t border-border pt-4">
+                    <span className="text-xs font-semibold text-brand-glow">{num(i)}</span>
+                    <h3 className="mt-2 text-base font-semibold">{it.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{it.text}</p>
+                  </li>
+                ))}
+              </ol>
+              <ul className="mt-9 flex flex-wrap gap-2">
                 {w.points.map((p) => (
                   <li key={p} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-foreground/85">
                     {p}
                   </li>
                 ))}
               </ul>
+              <Link
+                to="/contact"
+                search={{ interest: w.interest }}
+                className="mt-9 inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-brand-glow uppercase hover:text-foreground"
+              >
+                {w.cta} <ArrowUpRight className="size-4" />
+              </Link>
             </div>
-          </article>
-        ))}
-      </div>
-    </Panel>
+          </div>
+        </Panel>
+      ))}
+    </>
   );
 }
 

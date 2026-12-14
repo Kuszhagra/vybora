@@ -32,32 +32,46 @@ export const HERO_RING_TEXT = "Campus activation ✦ Influencer marketing ✦ Br
 
 export const WORLDS = [
   {
-    number: "01 / ON-GROUND",
+    number: "ON-GROUND",
     title: "Campus Activation",
+    accent: "Brands, inside the campus.",
     image: IMAGES.campus,
     alt: "Students gathered at a college campus event",
-    text: "We take brands inside colleges with fests, sampling and student ambassadors, so students meet them in person.",
-    points: [
-      "Campus brand activations",
-      "Product sampling and demonstrations",
-      "Student ambassador programmes",
-      "Fest and event partnerships",
-      "Campus competitions and challenges",
+    text: "We take brands inside colleges so students meet them in person, not just in ads. One team plans it, builds it and runs it on the day.",
+    items: [
+      { title: "Fests and events", text: "Stalls, stages and brand slots at college fests and our own events." },
+      { title: "Sampling and demos", text: "Students try the product in person, right where they hang out." },
+      { title: "Student ambassadors", text: "Campus reps who keep the brand visible all semester." },
+      { title: "Competitions and challenges", text: "Contests that get students taking part and posting." },
     ],
+    points: ["Cultural fests", "Tech fests", "Freshers' parties", "Sports tournaments", "Pop-ups", "Gaming zones"],
+    stats: [
+      { value: "30+", label: "Campuses" },
+      { value: "15+", label: "Cities" },
+    ],
+    cta: "Plan a campus activation",
+    interest: "Campus activation",
   },
   {
-    number: "02 / DIGITAL",
+    number: "DIGITAL",
     title: "Influencer Marketing",
+    accent: "Brands, inside the feed.",
     image: IMAGES.creator,
     alt: "A creator filming herself, surrounded by green light trails",
-    text: "We match brands with the right creators and run Reels, YouTube and UGC campaigns from brief to report.",
-    points: [
-      "Influencer discovery and selection",
-      "Micro and macro creator campaigns",
-      "Instagram Reels and YouTube integrations",
-      "UGC content campaigns",
-      "Campaign coordination and reporting",
+    text: "Young audiences trust the creators they already follow. We put your brand in those feeds and run the whole campaign, from brief to report.",
+    items: [
+      { title: "Find the right creators", text: "Shortlisted by audience, niche and city, not just follower count." },
+      { title: "Plan the content", text: "Reels, YouTube integrations and UGC built around one clear message." },
+      { title: "Run the campaign", text: "Briefs, approvals, posting dates and payments handled by us." },
+      { title: "Report the results", text: "Reach, views, engagement and clicks in one clear report." },
     ],
+    points: ["Micro creators", "Macro creators", "Campus creators", "Instagram Reels", "YouTube", "UGC", "Product seeding", "Event appearances"],
+    stats: [
+      { value: "500+", label: "Creators" },
+      { value: "100K+", label: "People reached" },
+    ],
+    cta: "Plan a creator campaign",
+    interest: "Influencer marketing",
   },
 ] as const;
 
