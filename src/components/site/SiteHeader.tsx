@@ -44,14 +44,16 @@ export function SiteHeader() {
               className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground md:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="mobile-navigation"
               onClick={() => setOpen((o) => !o)}
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </div>
         </div>
-        {open && (
-          <nav aria-label="Mobile" className="flex flex-col gap-1 border-t border-border p-4 md:hidden">
+        <div className="mobile-menu md:hidden" data-open={open} inert={!open}>
+          <div className="min-h-0 overflow-hidden">
+          <nav id="mobile-navigation" aria-label="Mobile" className="flex flex-col gap-1 border-t border-border p-4">
             {NAV.map((n) => (
               <Link
                 key={n.to}
@@ -70,7 +72,8 @@ export function SiteHeader() {
               Let's Talk <ArrowUpRight className="size-4" />
             </Link>
           </nav>
-        )}
+          </div>
+        </div>
       </div>
     </header>
   );

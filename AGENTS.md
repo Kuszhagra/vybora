@@ -33,6 +33,7 @@ use the editor.
 
 - Site copy, partner lists and image lists live in `src/lib/content.ts`; page files only arrange sections. Why: old-site and new-brief text are merged in one place.
 - Shared page sections live in `src/components/site/sections.tsx` and are reused across routes. Why: the home page and inner pages show the same blocks.
+- Motion timing and easing live in src/styles.css; keep menu and testimonial layers mounted for exit transitions, with inactive content inert or aria-hidden and reduced-motion overrides. Why: smooth changes must not expose hidden controls or force animation.
 - PageHero accepts a headingClassName override, with title font styling defined as a utility in src/styles.css. Why: an individual page title can change without restyling other pages.
 - Uploaded/downloaded images are CDN pointers in `src/assets/vybora/*.asset.json`, read through the `asset()` helper in `src/lib/content.ts`. Why: keeps binaries out of the repo.
 - The enquiry form saves through `submitEnquiry` (`src/lib/enquiry.functions.ts`) into the `enquiries` table with the service-role client, then calls `notifyOwner`; validation lives in `src/lib/enquiry.schema.ts`. Why: visitors must never read enquiries, and every submission must be stored before any email.

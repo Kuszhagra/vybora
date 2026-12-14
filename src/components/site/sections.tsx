@@ -352,7 +352,7 @@ export function Why() {
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {WHY.map((w, i) => (
-          <article key={w.title} className="rounded-2xl border border-border bg-brand-deep/60 p-7 backdrop-blur-sm">
+          <article key={w.title} className="motion-card rounded-2xl border border-border bg-brand-deep/60 p-7 backdrop-blur-sm">
             <p className="eyebrow">{num(i)}</p>
             <h3 className="mt-6 text-lg font-semibold">{w.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-foreground/75">{w.text}</p>
@@ -367,7 +367,7 @@ function CardGrid({ items }: { items: readonly { title: string; text: string }[]
   return (
     <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((v, i) => (
-        <div key={v.title} className="border-t border-border pt-5">
+        <div key={v.title} className="motion-card border-t border-border pt-5">
           <h3 className="text-sm font-bold tracking-[0.08em] uppercase">
             <span className="text-brand-glow">{num(i)} / </span>
             {v.title}
@@ -411,12 +411,12 @@ export function Testimonials() {
     return () => clearInterval(id);
   }, [playing]);
 
-  const t = TESTIMONIALS[index] ?? TESTIMONIALS[0];
-
   return (
     <Panel>
       <SectionHead eyebrow="Testimonials" title="What our" accent="partners say." />
-      <figure className="relative mx-auto max-w-3xl rounded-2xl bg-panel-brand p-8 sm:p-10">
+      <div className="mx-auto grid max-w-3xl" aria-live={playing ? "off" : "polite"}>
+      {TESTIMONIALS.map((t, i) => (
+      <figure key={t.name} aria-hidden={i !== index} data-active={i === index} className="testimonial-slide relative col-start-1 row-start-1 rounded-2xl bg-panel-brand p-8 sm:p-10">
         <Quote aria-hidden="true" className="absolute top-6 right-6 size-12 text-brand-glow/40" />
         <blockquote className="min-h-32 text-base leading-relaxed sm:text-lg">"{t.quote}"</blockquote>
         <figcaption className="mt-6 flex items-center gap-3">
@@ -427,6 +427,8 @@ export function Testimonials() {
           </div>
         </figcaption>
       </figure>
+      ))}
+      </div>
       <div className="mt-6 flex items-center justify-center gap-3">
         {TESTIMONIALS.map((item, i) => (
           <button

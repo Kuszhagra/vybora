@@ -82,6 +82,9 @@
 :root {
   color-scheme: dark;
   --radius: 0.875rem;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 280ms;
+  --motion-slow: 500ms;
   /* Brand: near-black base, deep emerald waves, ivory mark. */
   --ivory: oklch(0.955 0.012 95);
   --brand: oklch(0.6 0.14 156);
@@ -181,4 +184,64 @@
 @utility container-site {
   width: min(1200px, calc(100% - 2rem));
   margin-inline: auto;
+}
+
+/* Shared easing keeps interactive changes soft without delaying clicks. */
+:where(header, main, footer) :is(a, button) {
+  transition-property: color, background-color, border-color, opacity, transform, scale, box-shadow, width;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+
+.mobile-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--motion-slow) var(--motion-ease), opacity var(--motion-fast) ease, visibility var(--motion-slow);
+}
+
+.mobile-menu[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.testimonial-slide {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity var(--motion-slow) ease, transform var(--motion-slow) var(--motion-ease), visibility var(--motion-slow);
+}
+
+.testimonial-slide[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.motion-card {
+  transition: transform var(--motion-slow) var(--motion-ease), border-color var(--motion-fast) ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--brand-glow) 45%, transparent);
+  }
+  main img[class*="transition-transform"] {
+    transition-duration: 650ms;
+    transition-timing-function: var(--motion-ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  :where(header, main, footer) *, .mobile-menu, .testimonial-slide, .motion-card {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+  .testimonial-slide { transform: none; }
 }
