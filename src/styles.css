@@ -534,7 +534,7 @@ body::after {
 
 /* Photo ring. */
 .ring-scene {
-  --cw: 9.5rem;
+  --cw: 7rem;
   --r: 16.5rem;
   height: calc(var(--cw) * 1.34 + 4rem);
   display: grid;
@@ -546,7 +546,7 @@ body::after {
   user-select: none;
 }
 .ring-scene:active { cursor: grabbing; }
-@media (width >= 48rem) { .ring-scene { --cw: 17rem; --r: 29rem; } }
+@media (width >= 48rem) { .ring-scene { --cw: 13rem; --r: 29rem; } }
 .ring-track {
   position: relative;
   width: var(--cw);
