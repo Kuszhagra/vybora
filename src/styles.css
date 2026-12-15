@@ -338,6 +338,7 @@
 @media (hover: hover) {
   :is(a, button):hover svg.lucide-arrow-up-right { translate: 2px -2px; }
   :is(a, button):hover svg.lucide-arrow-right { translate: 4px 0; }
+  :is(a, button):hover svg.lucide-arrow-left { translate: -4px 0; }
   :is(a, button):hover svg.lucide-arrow-down { translate: 0 3px; }
 }
 
