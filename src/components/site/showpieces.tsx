@@ -82,7 +82,7 @@ export function ScaleMedia() {
       <div className="scale-media-frame relative isolate aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[16/9]">
         <img
           src={IMAGES.about}
-          alt="Rapper performing for a student crowd at the Red Chief cypher"
+          alt="Red Chief sneakers and No Shortcuts Cypher display"
           loading="lazy"
           width={1800}
           height={1202}

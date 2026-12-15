@@ -1,8 +1,12 @@
 # Current tasks
 
 - [x] Review the Drive event photos and select clear Acne Star and Red Chief branding.
-- [ ] Add Air India event photos once the user identifies their folder or filenames; no Air India branding was identifiable in the reviewed photos.
+- [ ] Add Air India event photos once the user identifies their folder or filenames; no clear Air India branding was identifiable in either shared folder.
 - [x] Replace existing event photos across the site with selected Drive photos; check home, Services and Impact plus phone gallery.
+- [x] Review the second Drive folder and add suitable College Rivals and Red Bull shots without clear faces.
+- [x] Remove the girl holding Acne Star and every other event photo with a clearly visible face; replace them with branding-led photos without clear faces.
+- [x] Review both newly uploaded photo archives and use the empty Red Chief booth photo without visible faces.
+- [x] Expand beyond eight gallery photos with more no-face branding shots and reduce the gap between photos.
 
 - [x] Home page: logo animation removed, background ribbons drift continuously.
 - [x] Services: bottom three replaced with Influencer Marketing, Creator Partnerships, Creator Economy.

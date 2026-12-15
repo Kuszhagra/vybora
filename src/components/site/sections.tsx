@@ -485,7 +485,9 @@ export function Testimonials() {
         <Quote aria-hidden="true" className="absolute top-6 right-6 size-12 text-brand-glow/40" />
         <blockquote className="min-h-32 text-base leading-relaxed sm:text-lg">"{t.quote}"</blockquote>
         <figcaption className="mt-6 flex items-center gap-3">
-          <img src={t.avatar} alt="" width={44} height={44} loading="lazy" className="size-11 rounded-full object-cover" />
+          <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-brand-glow">
+            {t.name.split(" ").map((part) => part[0]).join("")}
+          </span>
           <div>
             <p className="text-sm font-semibold">{t.name}</p>
             <p className="text-xs text-brand-glow">{t.role}</p>
@@ -528,7 +530,7 @@ export function Gallery() {
   return (
     <Panel className="bg-panel-brand">
       <SectionHead eyebrow="Visual gallery" title="Moments" accent="captured." />
-      <ul className="stagger grid grid-cols-2 gap-3 md:grid-cols-4">
+      <ul className="stagger grid grid-cols-2 gap-2 md:grid-cols-4">
         {GALLERY.map((g) => (
           <li
             key={g.n}
