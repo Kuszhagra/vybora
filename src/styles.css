@@ -465,16 +465,16 @@ body::after {
   animation-direction: alternate-reverse;
 }
 
-/* Background ribbons drift slowly and never stop; each one moves at its own pace. */
+/* Background ribbons drift continuously; a wider, quicker sweep keeps the motion visible. */
 @keyframes turn { to { rotate: 360deg; } }
 @keyframes ribbon-drift {
-  from { transform: translate(-2.5%, 1.5%) rotate(-1.2deg) scale(1.12); }
-  to { transform: translate(2.5%, -1.5%) rotate(1.2deg) scale(1.12); }
+  from { transform: translate(-4.5%, 2.5%) rotate(-2deg) scale(1.14); }
+  to { transform: translate(4.5%, -2.5%) rotate(2deg) scale(1.14); }
 }
 .wave-ribbon {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ribbon-drift calc(11s + var(--n, 0) * 3.5s) ease-in-out infinite alternate;
+  animation: ribbon-drift calc(6s + var(--n, 0) * 1.25s) ease-in-out infinite alternate;
   animation-delay: calc(var(--n, 0) * -4s);
 }
 .wave-ribbon:nth-child(even) { animation-direction: alternate-reverse; }

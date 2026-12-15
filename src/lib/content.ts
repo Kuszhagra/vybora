@@ -44,7 +44,7 @@ export const WORLDS = [
     ],
     points: ["Cultural fests", "Tech fests", "Freshers' parties", "Sports tournaments", "Pop-ups", "Gaming zones"],
     stats: [
-      { value: "30+", label: "Campuses" },
+      { value: "100+", label: "Campuses" },
       { value: "15+", label: "Cities" },
     ],
     cta: "Plan a campus activation",
@@ -65,8 +65,8 @@ export const WORLDS = [
     ],
     points: ["Micro creators", "Macro creators", "Campus creators", "Instagram Reels", "YouTube", "UGC", "Product seeding", "Event appearances"],
     stats: [
-      { value: "500+", label: "Creators" },
-      { value: "100K+", label: "People reached" },
+      { value: "150+", label: "Creators" },
+      { value: "10M+", label: "People reached" },
     ],
     cta: "Plan a creator campaign",
     interest: "Influencer marketing",
@@ -121,11 +121,11 @@ export const APPROACH = [
 
 export const STATS = [
   { value: 50, suffix: "+", label: "Events executed" },
-  { value: 100, suffix: "K+", label: "People reached" },
+  { value: 10, suffix: "M+", label: "People reached" },
   { value: 25, suffix: "+", label: "Brand collaborations" },
-  { value: 30, suffix: "+", label: "Campuses covered" },
+  { value: 100, suffix: "+", label: "Campuses covered" },
   { value: 15, suffix: "+", label: "Cities activated" },
-  { value: 500, suffix: "+", label: "Creators engaged" },
+  { value: 150, suffix: "+", label: "Creators engaged" },
 ] as const;
 
 // A partner without a logo file yet has an empty src and is shown as its name.
