@@ -19,11 +19,9 @@ export const CONTACT = {
 } as const;
 
 export const IMAGES = {
-  about:
-    "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1200&h=1500&fit=crop&q=75",
-  campus:
-    "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80",
-  creator: asset("world-creator"),
+  about: asset("event-about-crowd"),
+  campus: asset("event-campus-booth"),
+  creator: asset("event-creator-booth"),
 } as const;
 
 export const BAND_WORDS = ["Campus", "Creators", "Culture", "Content", "Brands", "Experiences"] as const;
@@ -34,7 +32,7 @@ export const WORLDS = [
     title: "Campus Activation",
     accent: "Brands, inside the campus.",
     image: IMAGES.campus,
-    alt: "Students gathered at a college campus event",
+    alt: "Students at the Acne Star Spotless Moment booth on campus",
     text: "We take brands inside colleges so students meet them in person, not just in ads. One team plans it, builds it and runs it on the day.",
     items: [
       { title: "Fests and events", text: "Stalls, stages and brand slots at college fests and our own events." },
@@ -55,7 +53,7 @@ export const WORLDS = [
     title: "Influencer Marketing",
     accent: "Brands, inside the feed.",
     image: IMAGES.creator,
-    alt: "A creator filming herself, surrounded by green light trails",
+    alt: "Creators hosting the Acne Star campus activation",
     text: "Young audiences trust the creators they already follow. We put your brand in those feeds and run the whole campaign, from brief to report.",
     items: [
       { title: "Find the right creators", text: "Shortlisted by audience, niche and city, not just follower count." },
@@ -154,17 +152,17 @@ export const CAMPUS_PARTNERS = Array.from({ length: 14 }, (_, i) => ({
 }));
 
 export const GALLERY = [
-  { n: "01", alt: "VYBORA campus activation", wide: true },
-  { n: "02", alt: "VYBORA event experience", wide: false },
-  { n: "03", alt: "Students engaging with VYBORA", wide: false },
-  { n: "05", alt: "VYBORA on-ground execution", wide: false },
-  { n: "06", alt: "VYBORA brand experience", wide: false },
-  { n: "04", alt: "Live crowd at VYBORA activation", wide: true },
-  { n: "07", alt: "VYBORA event moment", wide: true },
-  { n: "08", alt: "VYBORA activation highlight", wide: false },
-  { n: "09", alt: "VYBORA campus experience", wide: false },
-  { n: "10", alt: "VYBORA behind the scenes", wide: true },
-].map((g) => ({ ...g, src: asset(`gallery-${g.n}`) }));
+  { n: "01", alt: "Acne Star Spotless Moment Shoot & Glow booth", wide: true },
+  { n: "02", alt: "Student holding Acne Star products at the event", wide: false },
+  { n: "03", alt: "Acne Star branded team member at the product wall", wide: false },
+  { n: "05", alt: "Red Chief No Shortcuts Cypher display", wide: false },
+  { n: "06", alt: "Red Chief sneakers on display at the activation", wide: false },
+  { n: "04", alt: "Students crowding the Acne Star booth", wide: true },
+  { n: "07", alt: "Red Chief No Shortcuts Cypher banner and judges", wide: true },
+  { n: "08", alt: "Student taking on the Acne Star Shoot & Glow challenge", wide: false },
+  { n: "09", alt: "Rapper performing for the crowd at the Red Chief cypher", wide: false },
+  { n: "10", alt: "Acne Star Spotless Moment booth in action", wide: true },
+].map((g) => ({ ...g, src: asset(`event-${g.n}`) }));
 
 export const NETWORK = [
   {

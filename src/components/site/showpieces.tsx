@@ -82,10 +82,10 @@ export function ScaleMedia() {
       <div className="scale-media-frame relative isolate aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[16/9]">
         <img
           src={IMAGES.about}
-          alt="VYBORA team creating an event production behind the scenes"
+          alt="Rapper performing for a student crowd at the Red Chief cypher"
           loading="lazy"
-          width={1200}
-          height={1500}
+          width={1800}
+          height={1202}
           className="scale-media-img absolute inset-0 -z-10 size-full object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/40 to-transparent" />

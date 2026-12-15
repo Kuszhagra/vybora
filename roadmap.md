@@ -1,5 +1,9 @@
 # Current tasks
 
+- [x] Review the Drive event photos and select clear Acne Star and Red Chief branding.
+- [ ] Add Air India event photos once the user identifies their folder or filenames; no Air India branding was identifiable in the reviewed photos.
+- [x] Replace existing event photos across the site with selected Drive photos; check home, Services and Impact plus phone gallery.
+
 - [x] Home page: logo animation removed, background ribbons drift continuously.
 - [x] Services: bottom three replaced with Influencer Marketing, Creator Partnerships, Creator Economy.
 - [x] Approach: one short line per step; brief for campus activation and influencer marketing on the home page.
