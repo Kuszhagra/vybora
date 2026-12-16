@@ -1,6 +1,6 @@
 # Current tasks
 
-- [ ] Check replacing vybora.in on its existing hosting; waiting for the current GitHub repository link and hosting details. Verify enquiry storage and notifications on a temporary deployment before switching the live domain.
+- [ ] Replace vybora.in on Vercel using a separate preview project; Vercel framework detection added. Verify enquiry storage and notifications before moving the live domain; awaiting the storage choice and GitHub/Vercel account access.
 - [x] Review the Drive event photos and select clear Acne Star and Red Chief branding.
 - [ ] Add Air India event photos once the user identifies their folder or filenames; no clear Air India branding was identifiable in either shared folder.
 - [x] Replace existing event photos across the site with selected Drive photos; check home, Services and Impact plus phone gallery.

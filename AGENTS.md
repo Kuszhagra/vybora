@@ -48,3 +48,4 @@ use the editor.
 - The background ribbons animate inside `WaveBackdrop` (`.wave-ribbon` in `src/styles.css`), so every page shares the same drift; the home hero shows the logo mark with no animation on it. Why: the user wants the motion in the background, not on the logo.
 - A brand partner with no logo file renders its name in the tile (empty `src` in `BRAND_PARTNERS`). Why: partners can be listed before their artwork arrives.
 - The site-wide green fog is drawn by `body::before`/`body::after` in `src/styles.css` (fixed, behind all content). Why: one background effect for every page without extra markup.
+- Production self-hosting targets Vercel through Nitro's platform auto-detection, with `vercel.json` declaring `tanstack-start`; do not hard-pin the Nitro preset in `vite.config.ts`. Why: the same source must still build correctly for Lovable previews and hosting.
