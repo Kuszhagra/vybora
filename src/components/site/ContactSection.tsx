@@ -1,10 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Instagram, Mail, Phone, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { CONTACT } from "@/lib/content";
-import { submitEnquiry } from "@/lib/enquiry.functions";
+import { submitEnquiry } from "@/lib/enquiry-delivery";
 import { enquirySchema, INTERESTS, PROJECT_TYPES } from "@/lib/enquiry.schema";
 
 import { Panel } from "./sections";
@@ -14,9 +13,8 @@ const field =
 const label = "mb-2 block text-[0.7rem] font-bold tracking-[0.1em] text-foreground/80 uppercase";
 
 export function ContactSection({ defaultInterest, asPageTitle }: { defaultInterest?: string; asPageTitle?: boolean }) {
-  const send = useServerFn(submitEnquiry);
   const [error, setError] = useState("");
-  const mutation = useMutation({ mutationFn: send });
+  const mutation = useMutation({ mutationFn: submitEnquiry });
   const Title = asPageTitle ? "h1" : "h2";
   const initialInterest = INTERESTS.find((i) => i === defaultInterest) ?? "";
 
@@ -40,7 +38,7 @@ export function ContactSection({ defaultInterest, asPageTitle }: { defaultIntere
     }
     setError("");
     mutation.mutate(
-      { data: parsed.data },
+      parsed.data,
       {
         onSuccess: (res) => {
           if (!res.ok) setError("We couldn't send your enquiry. Please try again or email us directly.");
