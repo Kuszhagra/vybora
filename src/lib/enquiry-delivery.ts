@@ -1,40 +1,40 @@
-import { CONTACT } from "@/lib/content";
 import type { EnquiryInput } from "@/lib/enquiry.schema";
 
-export const ENQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT.email}`;
+export const ENQUIRY_ENDPOINT = "https://api.web3forms.com/submit";
+
+// Web3Forms access key for the official inbox. It is a public key, safe in browser code.
+export const ENQUIRY_ACCESS_KEY = "";
 
 export async function submitEnquiry(data: EnquiryInput): Promise<{ ok: boolean }> {
-  // A person leaves this hidden field empty. Bots get no email and nothing is stored.
+  // A person leaves this hidden field empty. Bots get no email.
   if (data.trap) return { ok: true };
-
-  const payload = new FormData();
-  payload.append("interest", data.interest);
-  payload.append("name", data.name);
-  payload.append("email", data.email);
-  payload.append("organisation", data.organisation);
-  payload.append("projectType", data.projectType);
-  payload.append("message", data.message);
-  payload.append("_subject", `New VYBORA website enquiry from ${data.name}`);
-  payload.append("_template", "table");
-  payload.append("_captcha", "false");
-  payload.append("_replyto", data.email);
+  if (!ENQUIRY_ACCESS_KEY) return { ok: false };
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20_000);
   try {
     const response = await fetch(ENQUIRY_ENDPOINT, {
       method: "POST",
-      body: payload,
-      headers: { Accept: "application/json" },
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: ENQUIRY_ACCESS_KEY,
+        subject: `New VYBORA website enquiry from ${data.name}`,
+        from_name: "VYBORA website",
+        name: data.name,
+        email: data.email,
+        interest: data.interest,
+        organisation: data.organisation,
+        projectType: data.projectType,
+        message: data.message,
+      }),
       signal: controller.signal,
     });
     if (!response.ok) return { ok: false };
 
     const result: unknown = await response.json();
-    if (typeof result !== "object" || result === null || !("success" in result)) {
-      return { ok: false };
-    }
-    return { ok: result.success === true || result.success === "true" };
+    return {
+      ok: typeof result === "object" && result !== null && "success" in result && result.success === true,
+    };
   } catch {
     return { ok: false };
   } finally {

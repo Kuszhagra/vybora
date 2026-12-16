@@ -1,6 +1,6 @@
 # Current tasks
 
-- [ ] Replace vybora.in on Vercel using a separate preview project; Vercel framework detection and independent FormSubmit email-only enquiries are implemented. FormSubmit sent an activation link to itsvybora@gmail.com; final delivery test waits for the user to click it. GitHub/Vercel account access is still needed for deployment.
+- [ ] Replace vybora.in on Vercel using a separate preview project; Vercel framework detection and independent email-only enquiries now use Web3Forms. Waiting on the user's Web3Forms access key (from web3forms.com, emailed to itsvybora@gmail.com) to paste into `ENQUIRY_ACCESS_KEY`, then a live delivery test, then GitHub + Vercel import.
 - [x] Review the Drive event photos and select clear Acne Star and Red Chief branding.
 - [ ] Add Air India event photos once the user identifies their folder or filenames; no clear Air India branding was identifiable in either shared folder.
 - [x] Replace existing event photos across the site with selected Drive photos; check home, Services and Impact plus phone gallery.
