@@ -15,7 +15,7 @@ export const CONTACT = {
   email: "itsvybora@gmail.com",
   phoneLabel: "+91 63986 48374",
   phoneHref: "tel:+916398648374",
-  instagram: "https://www.instagram.com/vybora.innn?stkn=MnIzY2ppMzJ2ODE5",
+  instagram: "https://www.instagram.com/vyboradotin/",
 } as const;
 
 export const IMAGES = {
