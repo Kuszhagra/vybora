@@ -1,14 +1,13 @@
 // All site copy and image lists live here so pages stay layout-only.
-type AssetPointer = { url: string };
-
-const assetModules = import.meta.glob<AssetPointer>("../assets/vybora/*.asset.json", {
+// Pictures are bundled from src/assets so the site runs on any host.
+const assetModules = import.meta.glob<string>("../assets/vybora/*.avif", {
   eager: true,
   import: "default",
+  query: "?url",
 });
 
 function asset(name: string): string {
-  const mod = assetModules[`../assets/vybora/${name}.avif.asset.json`];
-  return mod?.url ?? "";
+  return assetModules[`../assets/vybora/${name}.avif`] ?? "";
 }
 
 export const CONTACT = {

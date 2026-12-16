@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Instagram, Mail, Phone } from "lucide-react";
 
-import logoAsset from "@/assets/brand/vybora-logo.png.asset.json";
+import logoUrl from "@/assets/brand/vybora-logo.png";
 import { CONTACT } from "@/lib/content";
 
 import { Logo } from "./Logo";
@@ -74,7 +74,7 @@ export function SiteFooter() {
         </div>
       </div>
       <img
-        src={logoAsset.url}
+        src={logoUrl}
         alt=""
         aria-hidden="true"
         loading="lazy"

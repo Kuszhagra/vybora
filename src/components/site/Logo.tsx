@@ -1,12 +1,12 @@
-import logoAsset from "@/assets/brand/vybora-logo.png.asset.json";
-import markAsset from "@/assets/brand/vybora-mark.png.asset.json";
+import logoUrl from "@/assets/brand/vybora-logo.png";
+import markUrl from "@/assets/brand/vybora-mark.png";
 import { cn } from "@/lib/utils";
 
 // The user's own logo artwork, cut out of its background; never redraw it.
 export function LogoMark({ className }: { className?: string }) {
   return (
     <img
-      src={markAsset.url}
+      src={markUrl}
       alt=""
       aria-hidden="true"
       width={575}
@@ -19,7 +19,7 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ className }: { className?: string }) {
   return (
     <img
-      src={logoAsset.url}
+      src={logoUrl}
       alt="vybora"
       width={817}
       height={176}
