@@ -1,6 +1,6 @@
 # Current tasks
 
-- [ ] Replace vybora.in on Vercel using a separate preview project; Vercel framework detection added. Verify enquiry storage and notifications before moving the live domain; awaiting the storage choice and GitHub/Vercel account access.
+- [ ] Replace vybora.in on Vercel using a separate preview project; Vercel framework detection added. Verify enquiry storage and notifications before moving the live domain; user chose fully independent of Lovable (old site emails itsvybora@gmail.com through FormSubmit, no database); awaiting their pick of email-only vs email plus own database, and GitHub/Vercel account access.
 - [x] Review the Drive event photos and select clear Acne Star and Red Chief branding.
 - [ ] Add Air India event photos once the user identifies their folder or filenames; no clear Air India branding was identifiable in either shared folder.
 - [x] Replace existing event photos across the site with selected Drive photos; check home, Services and Impact plus phone gallery.
