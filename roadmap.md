@@ -1,6 +1,6 @@
 # Current tasks
 
-- [ ] Replace vybora.in on Vercel: new site is live for testing at vybora-ruby.vercel.app (personal Vercel account, repo Kuszhagra/vybora). Enquiry form delivery through Web3Forms confirmed by the user. Remaining: move the vybora.in domain from the old Vercel account to the new project (user does this in Vercel).
+- [x] Replace vybora.in on Vercel: vybora.in and www.vybora.in now serve the new site from the personal Vercel account (repo Kuszhagra/vybora); DNS stays at Hostinger. Enquiry form delivers through Web3Forms. Old Vercel project kept as a fallback.
 - [x] Review the Drive event photos and select clear Acne Star and Red Chief branding.
 - [ ] Add Air India event photos once the user identifies their folder or filenames; no clear Air India branding was identifiable in either shared folder.
 - [x] Replace existing event photos across the site with selected Drive photos; check home, Services and Impact plus phone gallery.
