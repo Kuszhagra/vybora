@@ -164,10 +164,18 @@ export function ScrollBand({ words }: { words: readonly string[] }) {
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
+    let last = Number.NaN;
     return onScrollFrameNear(el, () => {
       const r = el.getBoundingClientRect();
-      const shift = `${Math.round(-(window.innerHeight - r.top) * 0.4)}px`;
-      return () => el.style.setProperty("--shift", shift);
+      const shift = Math.round(-(window.innerHeight - r.top) * 0.4);
+      if (shift === last) return undefined;
+      last = shift;
+      // Written straight onto the two rows: a variable on the band would restyle every word on each scroll step.
+      return () => {
+        const [row1, row2] = el.children;
+        if (row1 instanceof HTMLElement) row1.style.transform = `translate3d(${shift}px, 0, 0)`;
+        if (row2 instanceof HTMLElement) row2.style.transform = `translate3d(calc(-45% - ${shift}px), 0, 0)`;
+      };
     });
   }, []);
   const loop = [0, 1, 2, 3].flatMap((round) => words.map((w, i) => ({ w, round, key: `${round}-${w}`, dim: i % 2 === 1 })));

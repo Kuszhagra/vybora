@@ -328,10 +328,9 @@
   width: max-content;
   gap: 2rem;
   padding-left: 2rem;
-  transform: translateX(var(--shift, 0px));
   will-change: transform;
 }
-.scroll-band-reverse { transform: translateX(calc(-45% - var(--shift, 0px))); }
+.scroll-band-reverse { transform: translateX(-45%); }
 
 /* Arrows nudge in their direction when their link or button is hovered. */
 :is(a, button) svg[class*="lucide-arrow"] { transition: translate var(--motion-fast) var(--motion-ease); }
@@ -494,6 +493,8 @@ body::after {
      Sections stay put there; the items inside them still rise in. */
   [data-reveal] { transition: none; }
   [data-reveal="hidden"] { opacity: 1; transform: none; }
+  /* The same goes for a whole page fading in after a menu tap. */
+  .page-enter { animation: none; }
   /* The line at the top edge also tints the phone browser's bars bright green. */
   .scroll-progress { display: none; }
 }
