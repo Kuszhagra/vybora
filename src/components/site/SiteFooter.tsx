@@ -78,6 +78,7 @@ export function SiteFooter() {
         alt=""
         aria-hidden="true"
         loading="lazy"
+        decoding="async"
         width={817}
         height={176}
         className="container-site -mb-[4%] h-auto opacity-25 mask-b-from-20% mask-b-to-95%"

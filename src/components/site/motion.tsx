@@ -6,6 +6,9 @@ type RevealState = "idle" | "hidden" | "shown";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Phones and tablets get the light version: nothing is recalculated while the page scrolls. Matches the phone block in styles.css. */
+export const prefersLiteMotion = () => window.matchMedia("(pointer: coarse), (max-width: 47.999rem)").matches;
+
 /** Sections render visible; only ones below the fold hide after mount, then rise in on scroll. */
 export function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -108,7 +111,7 @@ export function useScrollVar<T extends HTMLElement>(mode: ScrollMode = "through"
   const [active, setActive] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || prefersReducedMotion() || prefersLiteMotion()) return;
     setActive(true);
     let last = "";
     return onScrollFrameNear(el, () => {
@@ -164,6 +167,15 @@ export function ScrollBand({ words }: { words: readonly string[] }) {
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
+    if (prefersLiteMotion()) {
+      // On phones the band slides by itself (styles.css) and rests while it is off screen.
+      const io = new IntersectionObserver((entries) => {
+        const seen = entries[entries.length - 1];
+        if (seen) el.dataset["live"] = String(seen.isIntersecting);
+      });
+      io.observe(el);
+      return () => io.disconnect();
+    }
     let last = Number.NaN;
     return onScrollFrameNear(el, () => {
       const r = el.getBoundingClientRect();
@@ -192,7 +204,7 @@ export function ScrollBand({ words }: { words: readonly string[] }) {
     </div>
   );
   return (
-    <div ref={ref} aria-hidden="true" className="space-y-3 overflow-hidden border-y border-border bg-brand-ink py-6 sm:py-8">
+    <div ref={ref} aria-hidden="true" className="scroll-band space-y-3 overflow-hidden border-y border-border bg-brand-ink py-6 sm:py-8">
       {row(false)}
       {row(true)}
     </div>

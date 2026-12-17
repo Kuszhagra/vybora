@@ -331,6 +331,10 @@
   will-change: transform;
 }
 .scroll-band-reverse { transform: translateX(-45%); }
+@keyframes band-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
 
 /* Arrows nudge in their direction when their link or button is hovered. */
 :is(a, button) svg[class*="lucide-arrow"] { transition: translate var(--motion-fast) var(--motion-ease); }
@@ -343,7 +347,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .intro-splash { display: none; }
-  .word-rise, .rise-in, .page-enter, .float-slow, .stagger > * { animation: none !important; }
+  .word-rise, .rise-in, .page-enter, .float-slow, .stagger > *, .scroll-band-track { animation: none !important; }
 }
 
 /* ---- Big scroll set pieces ---- */
@@ -480,14 +484,24 @@ body::after {
 /* Off-screen backdrops rest, so only the ribbons in view cost anything. */
 .wave-backdrop[data-live="false"] .wave-ribbon { animation: none; }
 
-/* Phones and tablets: the heavy effects are simplified so scrolling stays smooth.
-   The fog rests, the ribbons drift together as one sheet, and frosted glass becomes plain tint. */
+/* Phones and tablets get a light version so scrolling stays smooth: nothing here is tied to the
+   scroll position, nothing drifts all the time, and wide soft shadows and frosted glass are dropped.
+   The JS side of the same switch is prefersLiteMotion() in motion.tsx. */
 @media (pointer: coarse), (width < 48rem) {
-  body::before { inset: 0; animation: none; }
+  /* A fixed height: the fog is not redrawn each time the phone browser's bars slide in or out. */
+  body::before { inset: 0 0 auto; height: 100lvh; animation: none; }
   body::after { display: none; }
-  .wave-ribbon { animation: none; }
-  .wave-drift { transform: scale(1.14); animation: ribbon-drift 9s ease-in-out infinite alternate; }
-  .wave-backdrop[data-live="false"] .wave-drift { animation: none; }
+  .wave-ribbon, .wave-drift { animation: none; }
+  .wave-drift { transform: scale(1.14); }
+  /* Grids and lists appear in place instead of every tile animating at once. */
+  [data-reveal] .stagger > * { opacity: 1; animation: none; }
+  .brief-img { transition: none; scale: none; }
+  .shadow-panel, .stack-card, .ring-card { box-shadow: none; }
+  .scale-media-frame, .ring-track { will-change: auto; }
+  /* The word band slides by itself at a steady pace and rests while off screen. */
+  .scroll-band-track { animation: band-slide 38s linear infinite; }
+  .scroll-band-reverse { animation-direction: reverse; }
+  .scroll-band[data-live="false"] .scroll-band-track { animation-play-state: paused; }
   .mark-seal-chip { backdrop-filter: none; background: color-mix(in oklab, var(--background) 86%, transparent); }
   /* A whole section fading and sliding in means drawing one very tall sheet on a phone, which stalls scrolling.
      Sections stay put there; the items inside them still rise in. */
@@ -569,6 +583,7 @@ body::after {
   user-select: none;
 }
 .ring-scene:active { cursor: grabbing; }
+.ring-hint-swipe { display: none; }
 @media (width >= 48rem) { .ring-scene { --cw: 13rem; --r: 29rem; } }
 .ring-track {
   position: relative;
@@ -588,6 +603,43 @@ body::after {
   backface-visibility: hidden;
   transform: rotateY(var(--a)) translateZ(var(--r));
   box-shadow: 0 30px 60px -30px oklch(0 0 0 / 80%);
+}
+
+/* Phones: the photo ring becomes a flat row that swipes sideways with the finger. */
+@media (pointer: coarse), (width < 48rem) {
+  .ring-scene {
+    display: block;
+    place-items: normal;
+    height: auto;
+    perspective: none;
+    overflow: auto hidden;
+    padding-inline: 1.5rem;
+    cursor: auto;
+    touch-action: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.5rem;
+    scrollbar-width: none;
+  }
+  .ring-track {
+    display: flex;
+    gap: 0.75rem;
+    width: max-content;
+    aspect-ratio: auto;
+    transform: none;
+    transform-style: flat;
+  }
+  .ring-card {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: calc(var(--cw) * 1.5);
+    aspect-ratio: 3 / 4;
+    transform: none;
+    backface-visibility: visible;
+    scroll-snap-align: start;
+  }
+  .ring-hint-spin { display: none; }
+  .ring-hint-swipe { display: inline; }
 }
 
 .cta-ghost { opacity: 0.16; rotate: calc(var(--p, 0.5) * 50deg - 25deg); scale: calc(0.85 + var(--p, 0.5) * 0.4); }

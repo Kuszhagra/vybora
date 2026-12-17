@@ -5,7 +5,7 @@ import { useRef, type CSSProperties, type PointerEvent } from "react";
 import { GALLERY, IMAGES, STATS } from "@/lib/content";
 
 import { LogoMark } from "./Logo";
-import { useScrollVar, WordRise } from "./motion";
+import { prefersLiteMotion, useScrollVar, WordRise } from "./motion";
 import { Panel, SectionHead } from "./sections";
 import { WaveBackdrop } from "./WaveBackdrop";
 
@@ -84,6 +84,7 @@ export function ScaleMedia() {
           src={IMAGES.about}
           alt="Red Chief sneakers and No Shortcuts Cypher display"
           loading="lazy"
+          decoding="async"
           width={1800}
           height={1202}
           className="scale-media-img absolute inset-0 -z-10 size-full object-cover"
@@ -116,10 +117,18 @@ export function GalleryRing() {
     el.style.setProperty("--rot", `${rot.current}deg`);
   };
   const turn = (dir: number) => {
+    const el = ref.current;
+    if (el && prefersLiteMotion()) {
+      // On phones the photos sit in a row that swipes sideways; the arrows move it one photo along.
+      const card = el.querySelector("li");
+      el.scrollBy({ left: -dir * ((card?.offsetWidth ?? 160) + 12), behavior: "smooth" });
+      return;
+    }
     rot.current = Math.round(rot.current / STEP) * STEP + dir * STEP;
     apply(true);
   };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (prefersLiteMotion()) return;
     drag.current = { x: e.clientX, start: rot.current };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -161,7 +170,10 @@ export function GalleryRing() {
           <button type="button" aria-label="Next photo" onClick={() => turn(-1)} className="inline-flex size-11 items-center justify-center rounded-full border border-ivory/30 hover:bg-ivory/10">
             <ArrowRight className="size-4" />
           </button>
-          <span className="text-[0.65rem] tracking-[0.2em] text-foreground/70 uppercase">Drag to spin</span>
+          <span className="text-[0.65rem] tracking-[0.2em] text-foreground/70 uppercase">
+            <span className="ring-hint-spin">Drag to spin</span>
+            <span className="ring-hint-swipe">Swipe for more</span>
+          </span>
         </div>
         <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold tracking-wide text-primary-foreground uppercase hover:scale-[1.03]">
           Let's make the next one <ArrowUpRight className="size-4" />

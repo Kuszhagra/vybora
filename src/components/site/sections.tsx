@@ -128,7 +128,7 @@ export function Worlds() {
         <Panel key={w.title} className="p-0 sm:p-0 md:p-0">
           <div className="grid lg:grid-cols-2">
             <div className={cn("group relative min-h-72 overflow-hidden sm:min-h-96", wi % 2 === 1 && "lg:order-2")}>
-              <img src={w.image} alt={w.alt} loading="lazy" width={1536} height={960} className="brief-img absolute inset-0 size-full object-cover" />
+              <img src={w.image} alt={w.alt} loading="lazy" decoding="async" width={1536} height={960} className="brief-img absolute inset-0 size-full object-cover" />
               <div className="absolute inset-0 bg-linear-to-t from-background via-background/30 to-transparent" />
               <dl className="brief-stats absolute inset-x-6 bottom-6 flex gap-10 sm:inset-x-10 sm:bottom-10">
                 {w.stats.map((s) => (
@@ -350,7 +350,7 @@ export function Partners() {
           <li key={b.name} className="flex flex-col items-center gap-2">
             <span className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-ivory p-3">
               {b.src ? (
-                <img src={b.src} alt={b.name} loading="lazy" width={500} height={500} className="size-full object-contain" />
+                <img src={b.src} alt={b.name} loading="lazy" decoding="async" width={500} height={500} className="size-full object-contain" />
               ) : (
                 <span aria-hidden="true" className="heading-display text-center text-sm leading-tight text-brand-ink sm:text-base">{b.name}</span>
               )}
@@ -370,7 +370,7 @@ export function Partners() {
       <ul className="mt-8 grid grid-cols-4 gap-4 sm:grid-cols-7">
         {CAMPUS_PARTNERS.map((c) => (
           <li key={c.name} className="flex aspect-square items-center justify-center overflow-hidden rounded-full bg-ivory p-2">
-            <img src={c.src} alt={c.name} loading="lazy" width={128} height={128} className="size-full rounded-full object-contain" />
+            <img src={c.src} alt={c.name} loading="lazy" decoding="async" width={128} height={128} className="size-full rounded-full object-contain" />
           </li>
         ))}
       </ul>
