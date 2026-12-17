@@ -417,7 +417,7 @@ export function Why() {
       />
       <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {WHY.map((w, i) => (
-          <article key={w.title} className="motion-card rounded-2xl border border-border bg-brand-deep/60 p-7 backdrop-blur-sm">
+          <article key={w.title} className="motion-card rounded-2xl border border-border bg-brand-deep/80 p-7">
             <p className="eyebrow">{num(i)}</p>
             <h3 className="mt-6 text-lg font-semibold">{w.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-foreground/75">{w.text}</p>

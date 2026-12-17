@@ -373,7 +373,7 @@ main { counter-reset: sec; }
   height: 2px;
   background: var(--gradient-text);
   transform-origin: left;
-  transform: scaleX(var(--scroll, 0));
+  transform: scaleX(0);
   pointer-events: none;
 }
 
@@ -473,12 +473,13 @@ body::after {
   to { transform: translate(4.5%, -2.5%) rotate(2deg) scale(1.14); }
 }
 .wave-ribbon {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform: scale(1.14);
   animation: ribbon-drift calc(6s + var(--n, 0) * 1.25s) ease-in-out infinite alternate;
   animation-delay: calc(var(--n, 0) * -4s);
 }
 .wave-ribbon:nth-child(even) { animation-direction: alternate-reverse; }
+/* Off-screen backdrops rest, so only the ribbons in view cost anything. */
+.wave-backdrop[data-live="false"] .wave-ribbon { animation: none; }
 
 /* Inner-page hero drifts back as it scrolls away. */
 .hero-exit {
@@ -553,6 +554,7 @@ body::after {
   aspect-ratio: 3 / 4;
   transform-style: preserve-3d;
   transform: translateZ(calc(var(--r) * -1)) rotateY(calc(var(--rot, 0deg) + var(--p, 0.5) * -140deg));
+  will-change: transform;
 }
 .ring-scene[data-smooth="true"] .ring-track { transition: transform 700ms var(--motion-ease); }
 .ring-card {

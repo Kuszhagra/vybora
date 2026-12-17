@@ -16,7 +16,9 @@ export function usePageMotion(pathname: string) {
     const update = () => {
       raf = 0;
       const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--scroll", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
+      // Written straight onto the line: a page-wide variable would restyle every element on each scroll frame.
+      const line = document.querySelector<HTMLElement>(".scroll-progress");
+      if (line) line.style.transform = `scaleX(${max > 0 ? (window.scrollY / max).toFixed(4) : "0"})`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

@@ -148,7 +148,7 @@ export function GalleryRing() {
         <ul className="ring-track">
           {GALLERY.map((g, i) => (
             <li key={g.n} className="ring-card" style={vars({ "--a": `${i * STEP}deg` })}>
-              <img src={g.src} alt={g.alt} loading="lazy" draggable={false} className="size-full object-cover" />
+              <img src={g.thumb} alt={g.alt} loading="lazy" decoding="async" width={480} height={640} draggable={false} className="size-full object-cover" />
             </li>
           ))}
         </ul>
