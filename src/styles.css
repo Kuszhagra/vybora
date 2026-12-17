@@ -497,6 +497,7 @@ body::after {
   [data-reveal] .stagger > * { opacity: 1; animation: none; }
   .brief-img { transition: none; scale: none; }
   .shadow-panel, .stack-card, .ring-card { box-shadow: none; }
+  .mark-seal-logo { filter: none; }
   .scale-media-frame, .ring-track { will-change: auto; }
   /* The word band slides by itself at a steady pace and rests while off screen. */
   .scroll-band-track { animation: band-slide 38s linear infinite; }

@@ -1,7 +1,7 @@
 import Lenis from "lenis";
 import { useEffect, useRef } from "react";
 
-import { onScrollFrame } from "./motion";
+import { onScrollFrame, prefersLiteMotion } from "./motion";
 
 /** Page-wide motion: eased wheel scrolling, the top progress line and the pointer glow on cards. */
 export function usePageMotion(pathname: string) {
@@ -16,11 +16,14 @@ export function usePageMotion(pathname: string) {
 
     const line = document.querySelector<HTMLElement>(".scroll-progress");
     // Written straight onto the line: a page-wide variable would restyle every element on each scroll frame.
-    const stopProgress = onScrollFrame(() => {
-      const max = root.scrollHeight - window.innerHeight;
-      const value = `scaleX(${max > 0 ? (window.scrollY / max).toFixed(4) : "0"})`;
-      return line ? () => { line.style.transform = value; } : undefined;
-    });
+    // Phones hide the line (styles.css), so nothing is measured while they scroll.
+    const stopProgress = prefersLiteMotion()
+      ? () => {}
+      : onScrollFrame(() => {
+          const max = root.scrollHeight - window.innerHeight;
+          const value = `scaleX(${max > 0 ? (window.scrollY / max).toFixed(4) : "0"})`;
+          return line ? () => { line.style.transform = value; } : undefined;
+        });
     const onPointer = (e: PointerEvent) => {
       if (!(e.target instanceof Element)) return;
       const card = e.target.closest<HTMLElement>(".motion-card, .spot");
