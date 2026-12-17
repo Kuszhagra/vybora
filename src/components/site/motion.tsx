@@ -170,11 +170,11 @@ export function ScrollBand({ words }: { words: readonly string[] }) {
       return () => el.style.setProperty("--shift", shift);
     });
   }, []);
-  const loop = [0, 1, 2, 3].flatMap((round) => words.map((w, i) => ({ w, key: `${round}-${w}`, dim: i % 2 === 1 })));
+  const loop = [0, 1, 2, 3].flatMap((round) => words.map((w, i) => ({ w, round, key: `${round}-${w}`, dim: i % 2 === 1 })));
   const row = (reverse: boolean) => (
     <div className={cn("scroll-band-track", reverse && "scroll-band-reverse")}>
       {loop.map((item) => (
-        <span key={item.key} className="flex items-center gap-8 sm:gap-12">
+        <span key={item.key} data-round={item.round} className="flex items-center gap-8 sm:gap-12">
           <span className={cn("heading-display text-5xl sm:text-7xl", item.dim !== reverse ? "text-outline" : "text-ivory")}>
             {item.w}
           </span>

@@ -490,6 +490,16 @@ body::after {
   .wave-drift { transform: scale(1.14); animation: ribbon-drift 9s ease-in-out infinite alternate; }
   .wave-backdrop[data-live="false"] .wave-drift { animation: none; }
   .mark-seal-chip { backdrop-filter: none; background: color-mix(in oklab, var(--background) 86%, transparent); }
+  /* A whole section fading and sliding in means drawing one very tall sheet on a phone, which stalls scrolling.
+     Sections stay put there; the items inside them still rise in. */
+  [data-reveal] { transition: none; }
+  [data-reveal="hidden"] { opacity: 1; transform: none; }
+  /* The line at the top edge also tints the phone browser's bars bright green. */
+  .scroll-progress { display: none; }
+}
+/* A narrow screen needs only half of the sliding word band. */
+@media (width < 48rem) {
+  .scroll-band-track > :is([data-round="2"], [data-round="3"]) { display: none; }
 }
 
 /* Inner-page hero drifts back as it scrolls away. */
