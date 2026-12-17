@@ -3,7 +3,7 @@ import type { EnquiryInput } from "@/lib/enquiry.schema";
 export const ENQUIRY_ENDPOINT = "https://api.web3forms.com/submit";
 
 // Web3Forms access key for the official inbox. It is a public key, safe in browser code.
-export const ENQUIRY_ACCESS_KEY = "";
+export const ENQUIRY_ACCESS_KEY = "9c4fa949-439e-4fe7-bd24-18a10b31f20c";
 
 export async function submitEnquiry(data: EnquiryInput): Promise<{ ok: boolean }> {
   // A person leaves this hidden field empty. Bots get no email.
