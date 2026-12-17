@@ -536,7 +536,7 @@ export function Gallery() {
             key={g.n}
             className={cn("overflow-hidden rounded-xl bg-background", g.wide ? "col-span-2 aspect-[2/1]" : "aspect-square")}
           >
-            <img src={g.src} alt={g.alt} loading="lazy" className="size-full object-cover transition-transform duration-500 hover:scale-105" />
+            <img src={g.src} alt={g.alt} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-500 hover:scale-105" />
           </li>
         ))}
         <li className="col-span-2 md:aspect-[2/1]">

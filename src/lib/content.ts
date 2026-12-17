@@ -150,7 +150,8 @@ export const CAMPUS_PARTNERS = Array.from({ length: 14 }, (_, i) => ({
   src: asset(`college-${String(i + 1).padStart(2, "0")}`),
 }));
 
-// Each photo also has `thumb`, a small 3:4 cut for the turning ring, which shows every photo at card size.
+// Gallery photos are shown small, so they use light copies of the full `event-*` files:
+// `src` (up to 900px) for the photo grid and `thumb` (a 480x640 cut) for the turning ring.
 export const GALLERY = [
   { n: "03", alt: "Acne Star product wall and branded team shirt", wide: true },
   { n: "redchief-shoes", alt: "Red Chief sneakers on display at the activation", wide: true },
@@ -166,7 +167,7 @@ export const GALLERY = [
   { n: "redchief-booth-wide", alt: "Red Chief registration booth on campus", wide: false },
   { n: "swish-sign", alt: "Swish 10-minute food delivery campus offer", wide: false },
   { n: "acne-treat", alt: "Treat sign at the Acne Star product display", wide: false },
-].map((g) => ({ ...g, src: asset(`event-${g.n}`), thumb: asset(`ring-${g.n}`) }));
+].map((g) => ({ ...g, src: asset(`mid-${g.n}`), thumb: asset(`ring-${g.n}`) }));
 
 export const NETWORK = [
   {

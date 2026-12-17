@@ -29,6 +29,73 @@ export function useReveal<T extends HTMLElement>() {
   return { ref, state };
 }
 
+type ScrollJob = () => (() => void) | undefined;
+
+const scrollJobs = new Set<ScrollJob>();
+let scrollFrame = 0;
+
+function flushScrollJobs() {
+  scrollFrame = 0;
+  // Every piece measures first and only then writes, so the page is laid out once per frame, not once per piece.
+  const writes: (() => void)[] = [];
+  for (const job of scrollJobs) {
+    const write = job();
+    if (write) writes.push(write);
+  }
+  for (const write of writes) write();
+}
+
+function requestScrollFrame() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(flushScrollJobs);
+}
+
+/**
+ * One shared scroll listener for every scroll-driven piece. A job reads what it needs and
+ * returns a function that writes the result, or nothing when there is nothing to change.
+ */
+export function onScrollFrame(job: ScrollJob) {
+  if (scrollJobs.size === 0) {
+    window.addEventListener("scroll", requestScrollFrame, { passive: true });
+    window.addEventListener("resize", requestScrollFrame);
+  }
+  scrollJobs.add(job);
+  requestScrollFrame();
+  return () => {
+    scrollJobs.delete(job);
+    if (scrollJobs.size > 0) return;
+    window.removeEventListener("scroll", requestScrollFrame);
+    window.removeEventListener("resize", requestScrollFrame);
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+  };
+}
+
+/** Runs a scroll job only while its element is on or near the screen, plus once whenever that changes. */
+function onScrollFrameNear(el: Element, job: ScrollJob) {
+  let near = true;
+  let settle = true;
+  const io = new IntersectionObserver(
+    (entries) => {
+      const last = entries[entries.length - 1];
+      if (!last) return;
+      near = last.isIntersecting;
+      settle = true;
+      requestScrollFrame();
+    },
+    { rootMargin: "25% 0px" },
+  );
+  io.observe(el);
+  const stop = onScrollFrame(() => {
+    if (!near && !settle) return undefined;
+    settle = false;
+    return job();
+  });
+  return () => {
+    io.disconnect();
+    stop();
+  };
+}
+
 type ScrollMode = "through" | "pin" | "exit";
 
 /**
@@ -43,10 +110,8 @@ export function useScrollVar<T extends HTMLElement>(mode: ScrollMode = "through"
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
     setActive(true);
-    let raf = 0;
     let last = "";
-    const update = () => {
-      raf = 0;
+    return onScrollFrameNear(el, () => {
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const raw =
@@ -56,25 +121,14 @@ export function useScrollVar<T extends HTMLElement>(mode: ScrollMode = "through"
             ? -r.top / Math.max(1, r.height - vh)
             : -r.top / Math.max(1, r.height);
       const p = Math.min(1, Math.max(0, raw)).toFixed(4);
-      // Off screen the value sits at 0 or 1, so nothing is rewritten and nothing restyles.
-      if (p === last) return;
+      if (p === last) return undefined;
       last = p;
-      el.style.setProperty("--p", p);
-      const step = String(Math.floor(Number(p) * 10));
-      if (el.dataset["step"] !== step) el.dataset["step"] = step;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
+      return () => {
+        el.style.setProperty("--p", p);
+        const step = String(Math.floor(Number(p) * 10));
+        if (el.dataset["step"] !== step) el.dataset["step"] = step;
+      };
+    });
   }, [mode]);
   return { ref, active };
 }
@@ -110,23 +164,11 @@ export function ScrollBand({ words }: { words: readonly string[] }) {
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
+    return onScrollFrameNear(el, () => {
       const r = el.getBoundingClientRect();
-      // Only slide while the band is on screen; moving it unseen costs work on every scroll step.
-      if (r.bottom < 0 || r.top > window.innerHeight) return;
-      el.style.setProperty("--shift", `${Math.round(-(window.innerHeight - r.top) * 0.4)}px`);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
+      const shift = `${Math.round(-(window.innerHeight - r.top) * 0.4)}px`;
+      return () => el.style.setProperty("--shift", shift);
+    });
   }, []);
   const loop = [0, 1, 2, 3].flatMap((round) => words.map((w, i) => ({ w, key: `${round}-${w}`, dim: i % 2 === 1 })));
   const row = (reverse: boolean) => (
