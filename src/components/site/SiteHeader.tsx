@@ -15,7 +15,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="fixed inset-x-0 top-3 z-50">
-      <div className="container-site rounded-2xl border border-border bg-background/70 backdrop-blur-xl">
+      <div className="container-site rounded-2xl border border-border bg-background/92 md:bg-background/70 md:backdrop-blur-xl">
         <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
           <Link to="/" aria-label="VYBORA home" onClick={() => setOpen(false)}>
             <Logo />

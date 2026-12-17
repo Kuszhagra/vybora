@@ -481,6 +481,17 @@ body::after {
 /* Off-screen backdrops rest, so only the ribbons in view cost anything. */
 .wave-backdrop[data-live="false"] .wave-ribbon { animation: none; }
 
+/* Phones and tablets: the heavy effects are simplified so scrolling stays smooth.
+   The fog rests, the ribbons drift together as one sheet, and frosted glass becomes plain tint. */
+@media (pointer: coarse), (width < 48rem) {
+  body::before { inset: 0; animation: none; }
+  body::after { display: none; }
+  .wave-ribbon { animation: none; }
+  .wave-drift { transform: scale(1.14); animation: ribbon-drift 9s ease-in-out infinite alternate; }
+  .wave-backdrop[data-live="false"] .wave-drift { animation: none; }
+  .mark-seal-chip { backdrop-filter: none; background: color-mix(in oklab, var(--background) 86%, transparent); }
+}
+
 /* Inner-page hero drifts back as it scrolls away. */
 .hero-exit {
   transform: translateY(calc(var(--p, 0) * 140px)) scale(calc(1 - var(--p, 0) * 0.12));
@@ -571,7 +582,7 @@ body::after {
 .cta-ghost { opacity: 0.16; rotate: calc(var(--p, 0.5) * 50deg - 25deg); scale: calc(0.85 + var(--p, 0.5) * 0.4); }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave-ribbon { animation: none !important; }
+  .wave-ribbon, .wave-drift { animation: none !important; }
   body::before, body::after { animation: none !important; }
   .odo-strip, .ring-scene[data-smooth="true"] .ring-track { transition: none; }
 }

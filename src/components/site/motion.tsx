@@ -44,6 +44,7 @@ export function useScrollVar<T extends HTMLElement>(mode: ScrollMode = "through"
     if (!el || prefersReducedMotion()) return;
     setActive(true);
     let raf = 0;
+    let last = "";
     const update = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
@@ -54,9 +55,12 @@ export function useScrollVar<T extends HTMLElement>(mode: ScrollMode = "through"
           : mode === "pin"
             ? -r.top / Math.max(1, r.height - vh)
             : -r.top / Math.max(1, r.height);
-      const p = Math.min(1, Math.max(0, raw));
-      el.style.setProperty("--p", p.toFixed(4));
-      const step = String(Math.floor(p * 10));
+      const p = Math.min(1, Math.max(0, raw)).toFixed(4);
+      // Off screen the value sits at 0 or 1, so nothing is rewritten and nothing restyles.
+      if (p === last) return;
+      last = p;
+      el.style.setProperty("--p", p);
+      const step = String(Math.floor(Number(p) * 10));
       if (el.dataset["step"] !== step) el.dataset["step"] = step;
     };
     const onScroll = () => {
@@ -109,8 +113,10 @@ export function ScrollBand({ words }: { words: readonly string[] }) {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const seen = window.innerHeight - el.getBoundingClientRect().top;
-      el.style.setProperty("--shift", `${Math.round(-seen * 0.4)}px`);
+      const r = el.getBoundingClientRect();
+      // Only slide while the band is on screen; moving it unseen costs work on every scroll step.
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      el.style.setProperty("--shift", `${Math.round(-(window.innerHeight - r.top) * 0.4)}px`);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

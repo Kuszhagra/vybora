@@ -13,7 +13,8 @@ const RIBBONS = [
 /**
  * Flowing deep-green ribbons on black, echoing the brand artwork; they drift all the time.
  * Each ribbon is its own picture so the browser can slide it without redrawing, and the
- * drift rests while the backdrop is off screen.
+ * drift rests while the backdrop is off screen. On phones the ribbons drift together as one
+ * sheet (`.wave-drift`), which is far lighter than five moving sheets.
  */
 export function WaveBackdrop({ className }: { className?: string }) {
   const id = useId();
@@ -39,6 +40,7 @@ export function WaveBackdrop({ className }: { className?: string }) {
       aria-hidden="true"
       className={cn("wave-backdrop pointer-events-none absolute inset-0 -z-10 size-full overflow-hidden text-brand", className)}
     >
+      <div className="wave-drift absolute inset-0">
       {RIBBONS.map((r, n) => {
         const gid = `${id}${n}`;
         return (
@@ -68,6 +70,7 @@ export function WaveBackdrop({ className }: { className?: string }) {
           </svg>
         );
       })}
+      </div>
     </div>
   );
 }
