@@ -484,34 +484,47 @@ body::after {
 /* Off-screen backdrops rest, so only the ribbons in view cost anything. */
 .wave-backdrop[data-live="false"] .wave-ribbon { animation: none; }
 
-/* Phones and tablets get a light version so scrolling stays smooth: nothing here is tied to the
-   scroll position, nothing drifts all the time, and wide soft shadows and frosted glass are dropped.
+/* Phones and tablets keep the big moves but in a form they can run smoothly: nothing is recalculated
+   while the page scrolls. Each piece plays once as it comes into view, or drifts as a single sheet while
+   visible, and only position and fade are animated. Wide soft shadows and frosted glass are dropped.
    The JS side of the same switch is prefersLiteMotion() in motion.tsx. */
+@keyframes ghost-sway {
+  from { transform: rotate(-14deg) scale(0.92); }
+  to { transform: rotate(14deg) scale(1.12); }
+}
 @media (pointer: coarse), (width < 48rem) {
   /* A fixed height: the fog is not redrawn each time the phone browser's bars slide in or out. */
   body::before { inset: 0 0 auto; height: 100lvh; animation: none; }
   body::after { display: none; }
-  .wave-ribbon, .wave-drift { animation: none; }
-  .wave-drift { transform: scale(1.14); }
-  /* Grids and lists appear in place instead of every tile animating at once. */
-  [data-reveal] .stagger > * { opacity: 1; animation: none; }
-  .brief-img { transition: none; scale: none; }
+  /* The ribbons drift together as one sheet instead of five. */
+  .wave-ribbon { animation: none; transform: none; }
+  .wave-drift { animation: ribbon-drift 9s ease-in-out infinite alternate; will-change: transform; }
+  .wave-backdrop[data-live="false"] .wave-drift { animation-play-state: paused; }
   .shadow-panel, .stack-card, .ring-card { box-shadow: none; }
   .mark-seal-logo { filter: none; }
-  .scale-media-frame, .ring-track { will-change: auto; }
+  .scale-media-frame { will-change: auto; }
   /* The word band slides by itself at a steady pace and rests while off screen. */
   .scroll-band-track { animation: band-slide 38s linear infinite; }
   .scroll-band-reverse { animation-direction: reverse; }
   .scroll-band[data-live="false"] .scroll-band-track { animation-play-state: paused; }
   .mark-seal-chip { backdrop-filter: none; background: color-mix(in oklab, var(--background) 86%, transparent); }
   /* A whole section fading and sliding in means drawing one very tall sheet on a phone, which stalls scrolling.
-     Sections stay put there; the items inside them still rise in. */
+     The section stays put; its heading and the items inside it rise in instead. */
   [data-reveal] { transition: none; }
   [data-reveal="hidden"] { opacity: 1; transform: none; }
+  [data-reveal] .sec-head { transition: opacity 700ms ease, transform 800ms var(--motion-ease); }
+  [data-reveal="hidden"] .sec-head { opacity: 0; transform: translateY(28px); }
   /* The same goes for a whole page fading in after a menu tap. */
   .page-enter { animation: none; }
   /* The line at the top edge also tints the phone browser's bars bright green. */
   .scroll-progress { display: none; }
+  /* The growing picture grows once, as it comes into view. */
+  .scale-media-frame { transition: transform 1200ms var(--motion-ease); }
+  .scale-media-img { transition: transform 1800ms var(--motion-ease); }
+  .scale-media[data-seen="false"] .scale-media-frame { transform: scale(0.76); }
+  .scale-media[data-seen="false"] .scale-media-img { transform: scale(1.28); }
+  /* The faint logo behind page titles and the closing band sways slowly while it is on screen. */
+  [data-live="true"] :is(.cta-ghost, .hero-exit-ghost) { animation: ghost-sway 16s ease-in-out infinite alternate; }
 }
 /* A narrow screen needs only half of the sliding word band. */
 @media (width < 48rem) {
@@ -584,7 +597,6 @@ body::after {
   user-select: none;
 }
 .ring-scene:active { cursor: grabbing; }
-.ring-hint-swipe { display: none; }
 @media (width >= 48rem) { .ring-scene { --cw: 13rem; --r: 29rem; } }
 .ring-track {
   position: relative;
@@ -606,47 +618,18 @@ body::after {
   box-shadow: 0 30px 60px -30px oklch(0 0 0 / 80%);
 }
 
-/* Phones: the photo ring becomes a flat row that swipes sideways with the finger. */
+/* Phones: the ring does not follow the page; it sweeps round once as it comes into view, then turns by finger or arrows. */
 @media (pointer: coarse), (width < 48rem) {
-  .ring-scene {
-    display: block;
-    place-items: normal;
-    height: auto;
-    perspective: none;
-    overflow: auto hidden;
-    padding-inline: 1.5rem;
-    cursor: auto;
-    touch-action: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 1.5rem;
-    scrollbar-width: none;
+  .ring-scene:not([data-smooth]) .ring-track { transition: transform 2200ms var(--motion-ease); }
+  .ring-scene[data-seen="false"] .ring-track {
+    transform: translateZ(calc(var(--r) * -1)) rotateY(calc(var(--rot, 0deg) + 110deg));
   }
-  .ring-track {
-    display: flex;
-    gap: 0.75rem;
-    width: max-content;
-    aspect-ratio: auto;
-    transform: none;
-    transform-style: flat;
-  }
-  .ring-card {
-    position: relative;
-    inset: auto;
-    flex: none;
-    width: calc(var(--cw) * 1.5);
-    aspect-ratio: 3 / 4;
-    transform: none;
-    backface-visibility: visible;
-    scroll-snap-align: start;
-  }
-  .ring-hint-spin { display: none; }
-  .ring-hint-swipe { display: inline; }
 }
 
 .cta-ghost { opacity: 0.16; rotate: calc(var(--p, 0.5) * 50deg - 25deg); scale: calc(0.85 + var(--p, 0.5) * 0.4); }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave-ribbon, .wave-drift { animation: none !important; }
+  .wave-ribbon, .wave-drift, .cta-ghost, .hero-exit-ghost { animation: none !important; }
   body::before, body::after { animation: none !important; }
   .odo-strip, .ring-scene[data-smooth="true"] .ring-track { transition: none; }
 }

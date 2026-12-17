@@ -65,7 +65,7 @@ export function SectionHead({
   return (
     <div
       className={cn(
-        "mb-10 flex flex-col gap-6 md:mb-14",
+        "sec-head mb-10 flex flex-col gap-6 md:mb-14",
         center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
       )}
     >

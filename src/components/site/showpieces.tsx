@@ -117,18 +117,10 @@ export function GalleryRing() {
     el.style.setProperty("--rot", `${rot.current}deg`);
   };
   const turn = (dir: number) => {
-    const el = ref.current;
-    if (el && prefersLiteMotion()) {
-      // On phones the photos sit in a row that swipes sideways; the arrows move it one photo along.
-      const card = el.querySelector("li");
-      el.scrollBy({ left: -dir * ((card?.offsetWidth ?? 160) + 12), behavior: "smooth" });
-      return;
-    }
     rot.current = Math.round(rot.current / STEP) * STEP + dir * STEP;
     apply(true);
   };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (prefersLiteMotion()) return;
     drag.current = { x: e.clientX, start: rot.current };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -138,7 +130,12 @@ export function GalleryRing() {
     apply(false);
   };
   const onUp = () => {
+    if (!drag.current) return;
     drag.current = null;
+    // On phones the ring settles on the nearest photo once the finger lifts.
+    if (!prefersLiteMotion()) return;
+    rot.current = Math.round(rot.current / STEP) * STEP;
+    apply(true);
   };
 
   return (
@@ -171,8 +168,7 @@ export function GalleryRing() {
             <ArrowRight className="size-4" />
           </button>
           <span className="text-[0.65rem] tracking-[0.2em] text-foreground/70 uppercase">
-            <span className="ring-hint-spin">Drag to spin</span>
-            <span className="ring-hint-swipe">Swipe for more</span>
+            Drag to spin
           </span>
         </div>
         <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold tracking-wide text-primary-foreground uppercase hover:scale-[1.03]">

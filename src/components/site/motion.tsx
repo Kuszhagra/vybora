@@ -105,13 +105,29 @@ type ScrollMode = "through" | "pin" | "exit";
  * Writes scroll progress (0 to 1) to --p on the element, plus data-step (0 to 10).
  * through: from entering the screen to leaving it. pin: while a tall track holds a sticky stage.
  * exit: while the element scrolls off the top. Skipped for reduced motion, so CSS fallbacks apply.
+ * Phones do not follow the scroll: the piece gets data-seen (once, when it first comes into view) and
+ * data-live (while it is in view), and styles.css plays its move once or lets it drift while visible.
  */
 export function useScrollVar<T extends HTMLElement>(mode: ScrollMode = "through") {
   const ref = useRef<T>(null);
   const [active, setActive] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion() || prefersLiteMotion()) return;
+    if (!el || prefersReducedMotion()) return;
+    if (prefersLiteMotion()) {
+      el.dataset["seen"] = "false";
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (!entry) return;
+          el.dataset["live"] = String(entry.isIntersecting);
+          if (entry.isIntersecting) el.dataset["seen"] = "true";
+        },
+        { rootMargin: "0px 0px -12% 0px" },
+      );
+      io.observe(el);
+      return () => io.disconnect();
+    }
     setActive(true);
     let last = "";
     return onScrollFrameNear(el, () => {
