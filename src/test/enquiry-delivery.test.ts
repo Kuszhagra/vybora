@@ -24,6 +24,41 @@ afterEach(() => {
 });
 
 describe("enquiry delivery", () => {
+  it("rejects invalid details before contacting the email service", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { submitEnquiry } = await import("@/lib/enquiry-delivery");
+    for (const input of [null, { ...enquiry, email: "invalid" }, { ...enquiry, interest: "unknown" }, { ...enquiry, message: "a".repeat(3001) }]) {
+      await expect(submitEnquiry(input)).resolves.toEqual({ ok: false });
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("trims visitor details and keeps routing fields fixed", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(reply(true));
+    vi.stubGlobal("fetch", fetchMock);
+    const { submitEnquiry } = await import("@/lib/enquiry-delivery");
+    await submitEnquiry({ ...enquiry, name: "  Asha  ", access_key: "attacker", subject: "override", to: "attacker@example.com" });
+    const body = JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string);
+    expect(body.name).toBe("Asha");
+    expect(body.subject).toBe("New VYBORA website enquiry from Asha");
+    expect(body.access_key).not.toBe("attacker");
+    expect(body).not.toHaveProperty("to");
+    expect(body).not.toHaveProperty("trap");
+  });
+
+  it("handles network failures without reporting delivery", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    const { submitEnquiry } = await import("@/lib/enquiry-delivery");
+    await expect(submitEnquiry(enquiry)).resolves.toEqual({ ok: false });
+  });
+
+  it("handles unreadable provider responses without reporting delivery", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("not JSON", { status: 200 })));
+    const { submitEnquiry } = await import("@/lib/enquiry-delivery");
+    await expect(submitEnquiry(enquiry)).resolves.toEqual({ ok: false });
+  });
+
   it("sends the enquiry to the email service with the visitor's details", async () => {
     const fetchMock = vi.fn().mockResolvedValue(reply(true));
     vi.stubGlobal("fetch", fetchMock);
